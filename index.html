@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Direct Onderweg BV — Premium Auto Lease</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+--navy: #08192D;
+--navy-mid: #0a2240;
+--navy-deep: #040f1c;
+--royal: #0F4C81;
+--royal-lite: #1a64a8;
+--orange: #FF7A00;
+--orange-lite: #FF9A33;
+--orange-glow: rgba(255,122,0,0.35);
+--white: #FFFFFF;
+--off-white: #F0F4F8;
+--grey: #7a90a8;
+
+/* ── LIGHT SECTION PALETTE ── */
+--light-bg: #F4F7FB;
+--light-bg-2: #EEF3FA;
+--light-text: #0D1F35;
+--light-muted: #4A6480;
+--light-border: rgba(15,76,129,0.12);
+--light-card: #FFFFFF;
+--light-card-border: rgba(15,76,129,0.10);
+
+--glass-bg: rgba(15,76,129,0.12);
+--glass-border:rgba(255,255,255,0.08);
+--font-display:'Bebas Neue', sans-serif;
+--font-body: 'DM Sans', sans-serif;
+--radius: 16px;
+--radius-sm: 8px;
+--shadow: 0 24px 64px rgba(0,0,0,0.4);
+--glow-orange: 0 0 40px rgba(255,122,0,0.35);
+--glow-blue: 0 0 40px rgba(15,76,129,0.5);
+--ease: cubic-bezier(0.23,1,0.32,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--navy);color:var(--white);overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:var(--font-body)}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section{padding:7rem 0;position:relative}
+.accent-text{color:var(--orange)}
+
+/* ── CURSOR ── */
+#cursor-dot{position:fixed;width:8px;height:8px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s;box-shadow:0 0 10px var(--orange)}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(255,122,0,0.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform 0.12s var(--ease),width 0.3s,height 0.3s,border-color 0.3s,background 0.3s}
+#cursor-ring.hovered{width:56px;height:56px;background:rgba(255,122,0,0.07);border-color:var(--orange)}
+
+/* ── SCROLL PROGRESS ── */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange-lite));z-index:10000;width:0%;transition:width 0.1s linear;box-shadow:0 0 10px var(--orange)}
+
+/* ── PRELOADER ── */
+#preloader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pre-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,#0d2d52 0%,var(--navy) 70%)}
+.pre-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.pre-ring{position:absolute;border-radius:50%;border:1px solid transparent;animation:preRing 2.5s ease-in-out infinite}
+.pre-ring--1{width:220px;height:220px;border-color:rgba(255,122,0,0.4);animation-delay:0s}
+.pre-ring--2{width:320px;height:320px;border-color:rgba(15,76,129,0.35);animation-delay:0.3s}
+.pre-ring--3{width:420px;height:420px;border-color:rgba(255,122,0,0.15);animation-delay:0.6s}
+@keyframes preRing{0%{transform:scale(0.8) rotate(0deg);opacity:0}50%{opacity:1}100%{transform:scale(1.2) rotate(180deg);opacity:0}}
+.pre-logo{display:flex;flex-direction:column;align-items:center;line-height:1;animation:preLogo 0.8s ease 0.6s both}
+.pre-logo-direct{font-family:var(--font-display);font-size:3.5rem;letter-spacing:0.3em;color:var(--white);text-shadow:0 0 30px rgba(255,255,255,0.4)}
+.pre-logo-onderweg{font-family:var(--font-display);font-size:2.8rem;letter-spacing:0.25em;color:var(--orange);text-shadow:var(--glow-orange)}
+.pre-logo-bv{font-family:var(--font-body);font-size:0.8rem;letter-spacing:0.6em;color:var(--grey);margin-top:4px}
+@keyframes preLogo{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.pre-tagline{font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--grey);animation:preLogo 0.6s ease 1s both}
+.pre-bar{width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;animation:preLogo 0.4s ease 1.2s both}
+.pre-bar-fill{height:100%;background:linear-gradient(90deg,var(--royal),var(--orange));border-radius:2px;width:0%;animation:preBarFill 1.8s ease 1.4s forwards;box-shadow:0 0 12px var(--orange)}
+@keyframes preBarFill{to{width:100%}}
+#preloader.fade-out{animation:preloaderOut 0.7s ease 0.2s forwards}
+@keyframes preloaderOut{to{opacity:0;pointer-events:none}}
+
+/* ════ NAVBAR ════ */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.6rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.6s cubic-bezier(0.23,1,0.32,1)}
+#navbar::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,24,0.6) 0%,transparent 100%);opacity:0;transition:opacity 0.5s;pointer-events:none}
+#navbar.scrolled::before{opacity:1}
+#navbar.scrolled{padding:0.75rem 2.5rem}
+.navbar-glass{position:absolute;inset:0;background:rgba(4,10,22,0.82);backdrop-filter:blur(32px) saturate(200%);-webkit-backdrop-filter:blur(32px) saturate(200%);border-bottom:1px solid rgba(255,255,255,0.06);box-shadow:0 1px 0 rgba(255,122,0,0.08),0 8px 32px rgba(0,0,0,0.5);opacity:0;transition:opacity 0.5s;pointer-events:none}
+#navbar.scrolled .navbar-glass{opacity:1}
+.nav-logo{display:flex;flex-direction:column;line-height:1;position:relative;z-index:2;gap:0px}
+.logo-wordmark{display:flex;align-items:baseline;gap:6px}
+.logo-direct{font-family:var(--font-display);font-size:1.45rem;letter-spacing:0.22em;color:var(--white);transition:color 0.3s}
+.logo-onderweg{font-family:var(--font-display);font-size:1.45rem;letter-spacing:0.18em;color:var(--orange);text-shadow:0 0 20px rgba(255,122,0,0.4);transition:text-shadow 0.3s}
+.nav-logo:hover .logo-onderweg{text-shadow:0 0 30px rgba(255,122,0,0.7)}
+.logo-bv{font-size:0.58rem;letter-spacing:0.55em;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-top:2px;padding-left:1px}
+.logo-accent{display:block;width:0;height:1px;background:linear-gradient(90deg,var(--orange),transparent);margin-top:3px;transition:width 0.5s var(--ease)}
+.nav-logo:hover .logo-accent{width:100%}
+
+.nav-links{display:flex;align-items:center;gap:2px;position:absolute;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:999px;padding:4px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05),0 4px 24px rgba(0,0,0,0.35),0 0 0 1px rgba(0,0,0,0.2);z-index:2}
+.nav-link{font-size:0.78rem;font-weight:500;letter-spacing:0.06em;color:rgba(255,255,255,0.45);padding:0.46rem 1.15rem;border-radius:999px;position:relative;transition:color 0.3s;white-space:nowrap;z-index:1;overflow:hidden}
+.nav-link::after{content:'';position:absolute;bottom:6px;left:50%;width:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,122,0,0.8),transparent);border-radius:2px;transform:translateX(-50%);transition:width 0.35s var(--ease)}
+.nav-link:hover{color:rgba(255,255,255,0.9)}
+.nav-link:hover::after{width:60%}
+.nav-link.active{color:#fff;background:rgba(255,122,0,0.12);box-shadow:inset 0 1px 0 rgba(255,122,0,0.2),0 0 16px rgba(255,122,0,0.15),0 2px 8px rgba(0,0,0,0.2)}
+.nav-link.active::after{width:50%;background:linear-gradient(90deg,transparent,rgba(255,122,0,0.9),transparent)}
+.nav-link-cta{background:linear-gradient(135deg,#FF7A00,#e86000)!important;color:#fff!important;font-weight:600;letter-spacing:0.08em;box-shadow:0 2px 20px rgba(255,122,0,0.4),inset 0 1px 0 rgba(255,255,255,0.2),inset 0 -1px 0 rgba(0,0,0,0.15);margin-left:3px;transition:all 0.35s var(--ease)!important}
+.nav-link-cta::after{display:none!important}
+.nav-link-cta:hover{background:linear-gradient(135deg,#FF9A33,#FF7A00)!important;box-shadow:0 4px 28px rgba(255,122,0,0.6),inset 0 1px 0 rgba(255,255,255,0.25)!important;transform:translateY(-1px) scale(1.02);color:#fff!important}
+.nav-right{display:flex;align-items:center;gap:0.75rem;position:relative;z-index:2}
+.nav-phone{display:flex;align-items:center;gap:0.5rem;padding:0.38rem 0.9rem 0.38rem 0.7rem;border:1px solid rgba(255,122,0,0.2);border-radius:999px;font-size:0.75rem;color:rgba(255,255,255,0.6);letter-spacing:0.03em;background:rgba(255,122,0,0.05);transition:all 0.3s;backdrop-filter:blur(10px)}
+.nav-phone i{color:var(--orange);font-size:0.7rem}
+.nav-phone:hover{color:#fff;border-color:rgba(255,122,0,0.5);background:rgba(255,122,0,0.1)}
+@media(max-width:1100px){.nav-phone{display:none}}
+
+.hamburger{display:flex;align-items:center;justify-content:center;padding:0;width:52px;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.04);transition:background 0.3s,border-color 0.3s;z-index:1001;position:relative;cursor:pointer}
+.hamburger:hover{border-color:rgba(255,122,0,0.45);background:rgba(255,122,0,0.10)}
+.hamburger.active{border-color:rgba(255,122,0,0.50);background:rgba(255,122,0,0.12)}
+.hb-line{stroke:rgba(255,255,255,0.85);stroke-width:2;stroke-linecap:round;transition:transform 0.5s cubic-bezier(0.23,1,0.32,1),opacity 0.4s ease;transform-box:fill-box;transform-origin:center}
+.hamburger.active .hb-line-top{transform:translateY(7px) rotate(45deg);stroke:rgba(255,122,0,0.95)}
+.hamburger.active .hb-line-mid{opacity:0;transform:scaleX(0)}
+.hamburger.active .hb-line-bot{transform:translateY(-7px) rotate(-45deg);stroke:rgba(255,122,0,0.95)}
+@media(max-width:900px){.nav-links{display:none}}
+@media(min-width:901px){.hamburger{display:none}}
+
+/* ── MENU OVERLAY ── */
+#menu-overlay{position:fixed;inset:0;z-index:990;overflow:hidden;pointer-events:none}
+.menu-panel{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:linear-gradient(160deg,#0a1e38 0%,#06121f 60%,#09150a 100%);border-left:1px solid rgba(255,122,0,0.12);transform:translateX(100%);transition:transform 0.8s cubic-bezier(0.77,0,0.18,1);display:flex;flex-direction:column;justify-content:center;padding:4rem 3.5rem;overflow:hidden}
+#menu-overlay.open .menu-panel{transform:translateX(0)}
+#menu-overlay.open{pointer-events:all}
+.menu-backdrop{position:absolute;inset:0;background:rgba(4,12,24,0);transition:background 0.6s;cursor:pointer}
+#menu-overlay.open .menu-backdrop{background:rgba(4,12,24,0.7);backdrop-filter:blur(4px)}
+.menu-panel::before{content:'';position:absolute;top:-200px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,0,0.07) 0%,transparent 70%)}
+.menu-accent-line{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--orange),transparent);opacity:0;transition:opacity 0.4s 0.5s}
+#menu-overlay.open .menu-accent-line{opacity:1}
+.menu-close{position:absolute;top:2rem;right:2rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,122,0,0.25);background:rgba(255,122,0,0.06);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--white);opacity:0;transition:opacity 0.3s 0.5s,color 0.3s,transform 0.3s,background 0.3s,border-color 0.3s}
+#menu-overlay.open .menu-close{opacity:1}
+.menu-close:hover{color:var(--orange);background:rgba(255,122,0,0.12);border-color:var(--orange);transform:rotate(90deg)}
+.menu-logo-small{font-family:var(--font-display);letter-spacing:0.2em;margin-bottom:2.5rem;opacity:0;transform:translateY(-10px);transition:opacity 0.5s 0.3s,transform 0.5s 0.3s}
+#menu-overlay.open .menu-logo-small{opacity:1;transform:translateY(0)}
+.menu-logo-small .t1{font-size:1.1rem;color:var(--white)}
+.menu-logo-small .t2{font-size:0.9rem;color:var(--orange)}
+.overlay-nav{display:flex;flex-direction:column;gap:0.15rem;position:relative;z-index:1}
+.overlay-link{position:relative;display:flex;align-items:center;gap:1.5rem;font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);letter-spacing:0.06em;color:rgba(255,255,255,0.5);opacity:0;transform:translateX(40px);transition:color 0.35s,opacity 0.45s,transform 0.45s,letter-spacing 0.3s;padding:0.35rem 0;overflow:hidden}
+.overlay-link .ol-num{font-family:var(--font-body);font-size:0.68rem;letter-spacing:0.12em;color:var(--orange);min-width:24px;opacity:0.6;transition:opacity 0.3s;padding-top:4px}
+.overlay-link .ol-bar{position:absolute;left:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--orange),transparent);width:0;transition:width 0.4s var(--ease)}
+#menu-overlay.open .overlay-link{opacity:1;transform:translateX(0)}
+#menu-overlay.open .overlay-link:nth-child(1){transition-delay:0.3s}
+#menu-overlay.open .overlay-link:nth-child(2){transition-delay:0.38s}
+#menu-overlay.open .overlay-link:nth-child(3){transition-delay:0.46s}
+#menu-overlay.open .overlay-link:nth-child(4){transition-delay:0.54s}
+#menu-overlay.open .overlay-link:nth-child(5){transition-delay:0.62s}
+.overlay-link:hover{color:var(--white);letter-spacing:0.1em}
+.overlay-link:hover .ol-num{opacity:1}
+.overlay-link:hover .ol-bar{width:100%}
+.menu-divider{width:100%;height:1px;background:rgba(255,255,255,0.06);margin:1.5rem 0;opacity:0;transition:opacity 0.4s 0.7s}
+#menu-overlay.open .menu-divider{opacity:1}
+.menu-footer{position:relative;z-index:1;display:flex;flex-direction:column;gap:0.6rem;opacity:0;transition:opacity 0.4s 0.75s}
+#menu-overlay.open .menu-footer{opacity:1}
+.menu-footer a{display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--grey);transition:color 0.3s}
+.menu-footer-wa-icon{width:16px;height:16px;flex-shrink:0}
+.menu-footer a:hover{color:var(--white)}
+.menu-social{display:flex;gap:0.75rem;margin-top:1rem}
+.menu-social a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--grey);transition:all 0.3s}
+.menu-social a:hover{color:var(--orange);border-color:rgba(255,122,0,0.4);transform:translateY(-3px)}
+.menu-social .wa-social-btn{border-color:rgba(37,211,102,0.2)}
+.menu-social .wa-social-btn:hover{color:#25D366;border-color:rgba(37,211,102,0.5)}
+.menu-social .wa-social-btn svg{width:14px;height:14px}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:8rem 2rem 4rem}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-gradient{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 45%,rgba(15,76,129,0.4) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(255,122,0,0.07) 0%,transparent 50%),linear-gradient(135deg,var(--navy) 0%,#0d2540 100%)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-content{max-width:560px}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:999px;padding:0.4rem 1rem;font-size:0.78rem;letter-spacing:0.05em;color:var(--orange);margin-bottom:1.5rem;backdrop-filter:blur(10px)}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,4.5vw,5rem);line-height:1;letter-spacing:0.03em;margin-bottom:1.25rem}
+.hero-title .line{display:block}
+.hero-usp-list{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:2rem}
+.hero-usp-item{display:flex;align-items:center;gap:0.65rem;font-size:0.88rem;color:rgba(255,255,255,0.8)}
+.hero-usp-item i{color:var(--orange);font-size:0.75rem;width:18px;height:18px;background:rgba(255,122,0,0.12);border:1px solid rgba(255,122,0,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.85rem 2rem;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:500;letter-spacing:0.04em;transition:all 0.4s var(--ease);position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.08);opacity:0;transition:opacity 0.3s}
+.btn:hover::before{opacity:1}
+.btn-primary{background:var(--orange);color:var(--white);box-shadow:0 4px 24px rgba(255,122,0,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,122,0,0.55)}
+.btn-ghost{background:var(--glass-bg);color:var(--white);border:1px solid var(--glass-border);backdrop-filter:blur(10px)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.2)}
+.btn-wa{border-color:rgba(37,211,102,0.3)!important}
+.btn-wa .wa-btn-icon{width:20px;height:20px;flex-shrink:0}
+.hero-stats{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column}
+.stat-num{font-family:var(--font-display);font-size:2rem;letter-spacing:0.05em}
+.stat-label{font-size:0.72rem;color:var(--grey);letter-spacing:0.08em;text-transform:uppercase}
+.stat-divider{width:1px;height:40px;background:var(--glass-border)}
+
+.hero-contract-stage{position:relative;display:flex;align-items:center;justify-content:center;height:520px}
+.contract-glow-bg{position:absolute;width:480px;height:480px;background:radial-gradient(circle,rgba(15,76,129,0.3) 0%,rgba(255,122,0,0.06) 45%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:pulseGlow 4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7}50%{transform:translate(-50%,-50%) scale(1.08);opacity:1}}
+.contract-doc-wrap{position:relative;z-index:3;width:290px;animation:contractFloat 6s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(15,76,129,0.25))}
+@keyframes contractFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(-1.5deg)}}
+.contract-paper-stack{position:relative}
+.contract-paper-back{position:absolute;top:14px;left:8px;width:100%;height:100%;background:linear-gradient(160deg,rgba(12,32,62,0.9),rgba(6,18,40,0.95));border:1px solid rgba(255,255,255,0.06);border-radius:12px;transform:rotate(3.5deg)}
+.contract-paper-mid{position:absolute;top:7px;left:4px;width:100%;height:100%;background:linear-gradient(160deg,rgba(10,28,56,0.95),rgba(5,15,35,0.98));border:1px solid rgba(255,255,255,0.07);border-radius:12px;transform:rotate(1.5deg)}
+.contract-paper{position:relative;background:linear-gradient(160deg,rgba(8,24,50,0.98) 0%,rgba(5,14,30,1) 100%);border:1px solid rgba(255,255,255,0.1);border-top:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:28px 28px 24px;backdrop-filter:blur(20px);overflow:hidden}
+.contract-paper::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,76,129,0.08) 0%,transparent 60%);border-radius:12px}
+.cp-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(255,122,0,0.2);margin-bottom:20px;position:relative}
+.cp-logo-mark{font-family:var(--font-display);font-size:1.05rem;letter-spacing:0.18em;display:flex;flex-direction:column;line-height:1}
+.cp-logo-mark .cpl1{color:rgba(255,255,255,0.9)}
+.cp-logo-mark .cpl2{color:var(--orange);font-size:0.85rem;letter-spacing:0.15em}
+.cp-badge-stamp{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,122,0,0.4);display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(255,122,0,0.06);animation:stampPulse 3s ease-in-out infinite}
+@keyframes stampPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,0.2)}50%{box-shadow:0 0 0 8px rgba(255,122,0,0)}}
+.cp-badge-stamp i{color:var(--orange);font-size:0.95rem}
+.cp-badge-stamp span{font-size:0.42rem;letter-spacing:0.08em;color:rgba(255,122,0,0.7);text-transform:uppercase;margin-top:1px}
+.cp-title{font-size:0.58rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,122,0,0.6);margin-bottom:6px}
+.cp-doc-title{font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.06em;color:var(--white);margin-bottom:16px;line-height:1}
+.cp-row{display:flex;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);gap:12px}
+.cp-row:last-of-type{border-bottom:none}
+.cp-row-label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);min-width:72px;padding-top:1px}
+.cp-row-val{font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.85);text-align:right;flex:1}
+.cp-row-val.orange{color:var(--orange)}
+.cp-row-val.big{font-family:var(--font-display);font-size:1.1rem;letter-spacing:0.04em}
+.cp-typed{overflow:hidden;white-space:nowrap;border-right:1px solid var(--orange);animation:typeIt 2.4s steps(22) 2s both, blink 0.7s step-end infinite 4.5s;width:0}
+@keyframes typeIt{from{width:0}to{width:100%;border-color:transparent}}
+@keyframes blink{0%,100%{border-color:transparent}50%{border-color:var(--orange)}}
+.cp-divider{height:1px;background:linear-gradient(90deg,rgba(255,122,0,0.4),rgba(15,76,129,0.3),transparent);margin:14px 0}
+.cp-sig-area{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px;gap:12px}
+.cp-sig-block{display:flex;flex-direction:column;gap:4px;flex:1}
+.cp-sig-line{height:1px;background:rgba(255,255,255,0.2);margin-bottom:4px}
+.cp-sig-svg{height:32px;overflow:visible;animation:sigDraw 1.5s ease 4s both}
+@keyframes sigDraw{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.cp-sig-svg path{stroke:rgba(255,255,255,0.7);stroke-width:1.5;fill:none;stroke-dasharray:200;stroke-dashoffset:200;animation:sigTrace 1.8s ease 4.2s forwards}
+@keyframes sigTrace{to{stroke-dashoffset:0}}
+.cp-sig-label{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.25)}
+.cp-seal{width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,122,0,0.5);background:rgba(255,122,0,0.08);display:flex;align-items:center;justify-content:center;flex-direction:column;animation:sealAppear 0.5s cubic-bezier(0.34,1.56,0.64,1) 5.5s both;flex-shrink:0}
+@keyframes sealAppear{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+.cp-seal i{color:var(--orange);font-size:1.1rem}
+.cp-seal span{font-size:0.38rem;letter-spacing:0.1em;color:rgba(255,122,0,0.7);text-transform:uppercase;margin-top:1px}
+.cp-progress{margin-top:12px}
+.cp-prog-label{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);display:flex;justify-content:space-between;margin-bottom:5px}
+.cp-prog-track{height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden}
+.cp-prog-fill{height:100%;background:linear-gradient(90deg,var(--royal),var(--orange));border-radius:4px;width:0;animation:progFill 1.2s ease 3s forwards;box-shadow:0 0 8px rgba(255,122,0,0.4)}
+@keyframes progFill{to{width:78%}}
+.hero-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:160px;background:linear-gradient(to bottom,transparent 0%,var(--navy) 100%);z-index:3;pointer-events:none}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.7rem;letter-spacing:0.2em;color:var(--grey);text-transform:uppercase;z-index:4}
+.scroll-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:bounce 1.5s ease-in-out infinite;box-shadow:0 0 10px var(--orange)}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ── ROAD SCENE ── */
+.road-scene-wrapper{position:relative;background:var(--navy);overflow:hidden;line-height:0;display:block}
+.city-road-canvas{display:block;width:100%;height:100px;image-rendering:auto}
+
+/* ── SECTION HEADERS ── */
+.section-header{text-align:center;margin-bottom:4rem}
+.section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem}
+.section-label::before,.section-label::after{content:'';width:20px;height:1px;background:var(--orange);opacity:0.5}
+.section-header h2{font-family:var(--font-display);font-size:clamp(2.5rem,4vw,4rem);letter-spacing:0.05em;line-height:1.05;margin-bottom:1rem}
+.section-header p{color:var(--grey);font-size:1rem;max-width:500px;margin:0 auto}
+
+/* Light section header overrides */
+.section-light .section-header h2{color:var(--light-text)}
+.section-light .section-header p{color:var(--light-muted)}
+.section-light .section-label{color:var(--orange)}
+
+/* ════ DIENSTEN ════ */
+.diensten{background:var(--navy);position:relative}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.lease-card{position:relative;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2.5rem 2rem;backdrop-filter:blur(20px);transition:transform 0.4s var(--ease),box-shadow 0.4s;overflow:hidden;transform-style:preserve-3d}
+.lease-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,76,129,0.08) 0%,transparent 60%);opacity:0;transition:opacity 0.4s}
+.lease-card:hover::before{opacity:1}
+.lease-card:hover{box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(255,122,0,0.2)}
+.lease-card--featured{background:linear-gradient(135deg,rgba(15,76,129,0.25),rgba(255,122,0,0.05));border-color:rgba(255,122,0,0.25);box-shadow:0 0 40px rgba(255,122,0,0.1)}
+.card-badge{position:absolute;top:1.2rem;right:1.2rem;background:var(--orange);color:var(--white);font-size:0.7rem;font-weight:600;letter-spacing:0.08em;padding:0.3rem 0.8rem;border-radius:999px;text-transform:uppercase}
+.card-icon{width:56px;height:56px;background:rgba(255,122,0,0.12);border:1px solid rgba(255,122,0,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--orange);margin-bottom:1.5rem;transition:transform 0.4s,background 0.4s,box-shadow 0.4s}
+.lease-card:hover .card-icon{transform:scale(1.1) rotate(-5deg);background:rgba(255,122,0,0.2);box-shadow:0 0 20px rgba(255,122,0,0.3)}
+.lease-card h3{font-family:var(--font-display);font-size:1.8rem;letter-spacing:0.05em;margin-bottom:1rem}
+.lease-card p{color:var(--grey);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem}
+.card-features{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:2rem}
+.card-features li{display:flex;align-items:center;gap:0.6rem;font-size:0.85rem;color:var(--off-white)}
+.card-features i{color:var(--orange);font-size:0.75rem}
+.card-cta{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:500;color:var(--orange);letter-spacing:0.04em;transition:gap 0.3s}
+.card-cta:hover{gap:0.9rem}
+
+/* ════ OVER ONS ════ */
+.over-ons{background:var(--navy);position:relative}
+.over-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.over-visual{position:relative;height:460px}
+.over-bg-circle{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(15,76,129,0.25) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulseGlow 5s ease-in-out infinite}
+.over-card-stack{position:absolute;inset:0}
+.over-card{position:absolute;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:1rem 1.4rem;backdrop-filter:blur(20px);display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;font-weight:500;white-space:nowrap;box-shadow:var(--shadow);animation:cardFloat 4s ease-in-out infinite}
+.over-card i{color:var(--orange);font-size:1.1rem}
+.oc1{top:10%;left:5%;animation-delay:0s}
+.oc2{top:45%;right:0%;animation-delay:0.8s}
+.oc3{bottom:10%;left:15%;animation-delay:1.6s}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.over-car-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:340px;opacity:0.9;filter:drop-shadow(0 16px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(15,76,129,0.35));animation:carFloat 6s ease-in-out infinite;animation-delay:1s}
+@keyframes carFloat{0%,100%{transform:translate(-50%,-52%) translateY(0)}50%{transform:translate(-50%,-52%) translateY(-14px)}}
+.over-text .section-label{display:flex;margin-bottom:0.75rem}
+.over-text h2{font-family:var(--font-display);font-size:clamp(2.2rem,3.5vw,3.5rem);letter-spacing:0.05em;margin-bottom:0.75rem;line-height:1.05}
+.over-lead{font-size:1.05rem;color:var(--orange);margin-bottom:1rem;font-weight:500}
+.over-text>p{color:var(--grey);line-height:1.8;margin-bottom:2.5rem}
+.counters-row{display:flex;gap:2rem;flex-wrap:wrap}
+.counter-box{display:flex;flex-direction:column}
+.counter-num-wrap{display:flex;align-items:baseline;gap:2px}
+.counter-num{font-family:var(--font-display);font-size:2.5rem;letter-spacing:0.05em;color:var(--white)}
+.counter-suffix{font-family:var(--font-display);font-size:2rem;color:var(--orange)}
+.counter-label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey)}
+
+/* ════ USP — LIGHT THEME ════ */
+.usp-sectie{
+  background:var(--light-bg);
+  position:relative;
+}
+.usp-sectie::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--royal) 70%,transparent);
+}
+.usp-sectie::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--light-border),transparent);
+}
+.usp-sectie .section-header h2{color:var(--light-text)}
+.usp-sectie .section-header p{color:var(--light-muted)}
+.usp-sectie .section-label{color:var(--orange)}
+.usp-sectie .section-label::before,.usp-sectie .section-label::after{background:var(--orange)}
+
+.usp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.usp-box{
+  position:relative;padding:2rem;border-radius:var(--radius);
+  border:1px solid var(--light-card-border);
+  background:var(--light-card);
+  box-shadow:0 2px 16px rgba(15,76,129,0.07);
+  transition:transform 0.4s var(--ease),border-color 0.4s,box-shadow 0.4s;
+  overflow:hidden;
+}
+.usp-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,122,0,0.03) 0%,transparent 50%);opacity:0;transition:opacity 0.4s}
+.usp-box:hover{transform:translateY(-6px);border-color:rgba(255,122,0,0.3);box-shadow:0 12px 40px rgba(15,76,129,0.12),0 0 0 1px rgba(255,122,0,0.1)}
+.usp-box:hover::before{opacity:1}
+.usp-icon-wrap{width:52px;height:52px;background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.18);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--orange);margin-bottom:1.2rem;transition:transform 0.4s,box-shadow 0.4s}
+.usp-box:hover .usp-icon-wrap{transform:scale(1.15) rotate(-8deg);box-shadow:0 0 20px rgba(255,122,0,0.25)}
+.usp-box h4{font-size:1rem;font-weight:600;margin-bottom:0.6rem;color:var(--light-text)}
+.usp-box p{font-size:0.85rem;color:var(--light-muted);line-height:1.7}
+
+/* ════ MERKEN — LIGHT / WHITE THEME ════ */
+.merken-sectie{
+  background:#FFFFFF;
+  position:relative;
+  padding:5rem 0;
+}
+.merken-sectie::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--royal) 30%,var(--orange) 70%,transparent);
+}
+.merken-sectie::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(15,76,129,0.15),transparent);
+}
+.merken-sectie .section-header h2{color:var(--light-text)}
+.merken-sectie .section-header p{color:var(--light-muted)}
+.merken-sectie .section-label{color:var(--orange)}
+.merken-sectie .section-label::before,.merken-sectie .section-label::after{background:var(--orange)}
+
+.brands-ambient{display:none}
+.brands-track-wrap{position:relative;overflow:visible;padding:0.5rem 0 2.5rem}
+.brands-fade-left,.brands-fade-right{position:absolute;top:0;bottom:0;width:140px;z-index:20;pointer-events:none}
+.brands-fade-left{left:0;background:linear-gradient(90deg,#fff 0%,transparent 100%)}
+.brands-fade-right{right:0;background:linear-gradient(-90deg,#fff 0%,transparent 100%)}
+.brands-row{display:flex;gap:1.25rem;width:max-content;padding:0.5rem 0;overflow:visible}
+.brands-row--fwd{animation:brandFwd 28s linear infinite}
+.brands-row--rev{animation:brandRev 34s linear infinite;margin-top:1.25rem}
+.brands-track-wrap:hover .brands-row{animation-play-state:paused}
+@keyframes brandFwd{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes brandRev{from{transform:translateX(-50%)}to{transform:translateX(0%)}}
+
+.brand-item{
+  display:flex;align-items:center;gap:1rem;padding:0.9rem 1.6rem;
+  background:#F8FAFD;
+  border:1px solid rgba(15,76,129,0.10);
+  border-radius:12px;
+  transition:background 0.4s var(--ease),border-color 0.4s,box-shadow 0.4s,transform 0.4s;
+  cursor:default;position:relative;overflow:visible;min-width:auto;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(15,76,129,0.06);
+}
+.brand-item:hover{
+  background:#fff;
+  border-color:rgba(255,122,0,0.35);
+  box-shadow:0 8px 32px rgba(15,76,129,0.12),0 0 0 1px rgba(255,122,0,0.15);
+  transform:translateY(-4px) scale(1.02);
+}
+.brand-logo-svg{width:36px;height:26px;display:flex;align-items:center;justify-content:center;transition:filter 0.4s;filter:brightness(0.9) saturate(0.8) opacity(0.8);flex-shrink:0;pointer-events:none}
+.brand-logo-svg svg{width:100%;height:100%;object-fit:contain}
+.brand-name{font-family:var(--font-display);font-size:0.95rem;letter-spacing:0.18em;color:#4A6480;transition:color 0.4s;text-transform:uppercase;pointer-events:none}
+.brand-item:hover .brand-name{color:var(--light-text)}
+.brand-item:hover .brand-logo-svg{filter:brightness(1) saturate(1.1) opacity(1)}
+.brand-dot{width:4px;height:4px;border-radius:50%;background:var(--orange);opacity:0;transition:opacity 0.4s;flex-shrink:0;pointer-events:none}
+.brand-item:hover .brand-dot{opacity:0.8}
+
+/* Brand tooltips adapted for light bg */
+.brand-tooltip{position:absolute;bottom:calc(100% + 18px);left:50%;transform:translateX(-50%) translateY(8px);width:300px;background:linear-gradient(160deg,rgba(5,16,34,0.98) 0%,rgba(4,11,24,0.99) 100%);border:1px solid rgba(255,122,0,0.28);border-radius:18px;padding:1.2rem 1.4rem 1.1rem;pointer-events:none;opacity:0;z-index:9999;transition:opacity 0.25s ease,transform 0.25s ease;backdrop-filter:blur(32px) saturate(180%);box-shadow:0 24px 64px rgba(0,0,0,0.4),0 0 0 1px rgba(255,122,0,0.07),inset 0 1px 0 rgba(255,255,255,0.08);text-align:left;white-space:normal;will-change:opacity,transform}
+.brand-tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top-color:rgba(255,122,0,0.28);pointer-events:none}
+.brand-tooltip::before{content:'';position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:rgba(4,11,24,0.99);z-index:1;pointer-events:none}
+.brand-tooltip.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+.bt-header{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.55rem}
+.bt-icon-wrap{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.22);border-radius:10px}
+.bt-icon-wrap svg{width:22px;height:22px;filter:brightness(1.2) opacity(0.9)}
+.bt-name{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:0.18em;color:#fff;line-height:1}
+.bt-est{margin-left:auto;flex-shrink:0;font-size:0.63rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,122,0,0.85);background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);border-radius:999px;padding:0.22rem 0.6rem;white-space:nowrap}
+.bt-divider{height:1px;background:linear-gradient(90deg,rgba(255,122,0,0.45),rgba(15,76,129,0.35),transparent);margin:0.5rem 0 0.65rem}
+.bt-desc{font-size:0.775rem;color:rgba(255,255,255,0.48);line-height:1.72;margin-bottom:0.7rem;font-weight:400}
+.bt-tags{display:flex;flex-wrap:wrap;gap:0.32rem}
+.bt-tag{font-size:0.625rem;letter-spacing:0.06em;color:rgba(255,255,255,0.36);background:rgba(255,255,255,0.042);border:1px solid rgba(255,255,255,0.085);border-radius:999px;padding:0.2rem 0.54rem}
+
+/* ════ TESTIMONIALS — LIGHT THEME ════ */
+.testimonials-sectie{
+  background:var(--light-bg-2);
+  overflow:hidden;position:relative;
+}
+.testimonials-sectie::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--orange) 30%,var(--royal) 70%,transparent);
+}
+.testimonials-sectie .section-header h2{color:var(--light-text)}
+.testimonials-sectie .section-label{color:var(--orange)}
+.testimonials-sectie .section-label::before,.testimonials-sectie .section-label::after{background:var(--orange)}
+
+.testimonials-track-wrap{position:relative;overflow:hidden;padding:1rem 0}
+.testimonials-track{display:flex;gap:2rem;transition:transform 0.6s var(--ease)}
+.testimonial-card{
+  flex:0 0 380px;
+  background:#FFFFFF;
+  border:1px solid rgba(15,76,129,0.10);
+  border-radius:var(--radius);padding:2rem;
+  box-shadow:0 2px 16px rgba(15,76,129,0.06);
+  transition:transform 0.4s,box-shadow 0.4s,border-color 0.4s;
+}
+.testimonial-card:hover{transform:translateY(-4px);border-color:rgba(255,122,0,0.25);box-shadow:0 12px 40px rgba(15,76,129,0.12)}
+.testimonial-stars{display:flex;gap:4px;margin-bottom:1rem}
+.testimonial-stars i{color:var(--orange);font-size:0.85rem}
+.testimonial-text{font-size:0.9rem;color:var(--light-muted);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:0.75rem}
+.author-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--orange));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;color:var(--white);flex-shrink:0}
+.author-name{font-size:0.85rem;font-weight:600;color:var(--light-text)}
+.author-company{font-size:0.75rem;color:var(--light-muted)}
+.testimonial-nav{display:flex;justify-content:center;gap:0.75rem;margin-top:2.5rem}
+.t-nav-btn{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid rgba(15,76,129,0.15);color:var(--light-text);font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s;cursor:pointer;box-shadow:0 2px 8px rgba(15,76,129,0.06)}
+.t-nav-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.1)}
+
+/* ════ FAQ — LIGHT THEME ════ */
+.faq-sectie{
+  background:var(--light-bg);
+  position:relative;
+}
+.faq-sectie::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--light-border),transparent);
+}
+.faq-sectie .section-header h2{color:var(--light-text)}
+.faq-sectie .section-label{color:var(--orange)}
+.faq-sectie .section-label::before,.faq-sectie .section-label::after{background:var(--orange)}
+
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.faq-item{
+  background:#FFFFFF;
+  border:1px solid rgba(15,76,129,0.10);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s;
+  box-shadow:0 1px 4px rgba(15,76,129,0.05);
+}
+.faq-item.open{border-color:rgba(255,122,0,0.3);box-shadow:0 4px 20px rgba(255,122,0,0.08)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem;cursor:pointer;user-select:none;font-weight:500;font-size:0.95rem;transition:color 0.3s;color:var(--light-text)}
+.faq-q:hover{color:var(--orange)}
+.faq-q i{color:var(--orange);transition:transform 0.4s var(--ease);font-size:0.85rem;flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease),padding 0.3s;font-size:0.87rem;color:var(--light-muted);line-height:1.75}
+.faq-a-inner{padding:0 1.5rem 1.3rem}
+
+/* ════ CONTACT FORM — FULL SINGLE PAGE ════ */
+.formulier-sectie{background:var(--navy);position:relative}
+.form-contact-grid{display:grid;grid-template-columns:1fr 400px;gap:2.5rem;align-items:start}
+.form-wrapper{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2.5rem;backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.form-contact-side{display:flex;flex-direction:column;gap:1.25rem}
+.contact-side-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.75rem;backdrop-filter:blur(20px);transition:border-color 0.3s,transform 0.3s}
+.contact-side-card:hover{border-color:rgba(255,122,0,0.25);transform:translateY(-3px)}
+.contact-side-icon{width:48px;height:48px;background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--orange);margin-bottom:1rem}
+.contact-side-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey);margin-bottom:0.3rem}
+.contact-side-value{font-size:0.95rem;font-weight:500;color:var(--white);line-height:1.5}
+.contact-side-value a{color:var(--white);transition:color 0.3s}
+.contact-side-value a:hover{color:var(--orange)}
+.contact-side-hours{font-size:0.8rem;color:var(--grey);margin-top:0.25rem}
+.wa-side-card{background:linear-gradient(135deg,rgba(37,211,102,0.12),rgba(37,211,102,0.04));border:1px solid rgba(37,211,102,0.25);border-radius:var(--radius);padding:1.75rem;backdrop-filter:blur(20px)}
+.wa-side-card h4{font-size:1rem;font-weight:600;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;color:var(--white)}
+.wa-side-card h4 .wa-icon-sm{width:20px;height:20px}
+.wa-side-card p{font-size:0.82rem;color:var(--grey);margin-bottom:1.25rem;line-height:1.6}
+.btn-wa-full{display:flex;align-items:center;justify-content:center;gap:0.65rem;width:100%;padding:0.8rem;background:linear-gradient(135deg,#25D366,#1ebe5a);color:#fff;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;letter-spacing:0.03em;box-shadow:0 4px 20px rgba(37,211,102,0.3);transition:all 0.35s var(--ease);cursor:pointer;border:none}
+.btn-wa-full:hover{background:linear-gradient(135deg,#20c05e,#17a84e);box-shadow:0 6px 28px rgba(37,211,102,0.45);transform:translateY(-2px)}
+.btn-wa-full .wa-btn-icon{width:22px;height:22px;flex-shrink:0}
+
+/* ── FULL FORM (no wizard) ── */
+.full-form-title{display:flex;align-items:center;gap:0.75rem;font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.05em;margin-bottom:0.5rem;color:var(--white)}
+.full-form-title i{color:var(--orange)}
+.full-form-subtitle{font-size:0.85rem;color:var(--grey);margin-bottom:2rem}
+
+/* Section dividers inside form */
+.form-section-title{
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--orange);margin:2rem 0 1.25rem;
+  padding-bottom:0.6rem;
+  border-bottom:1px solid rgba(255,122,0,0.15);
+}
+.form-section-title i{font-size:0.85rem}
+.form-section-title:first-of-type{margin-top:0}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.form-group{position:relative}
+.form-group.full{grid-column:1/-1}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-sm);padding:1.1rem 1rem 0.4rem;color:var(--white);font-size:0.9rem;outline:none;transition:border-color 0.3s,box-shadow 0.3s,background 0.3s;appearance:none;-webkit-appearance:none}
+.form-group select option{background:var(--navy-mid);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-group label{position:absolute;top:0.9rem;left:1rem;font-size:0.9rem;color:var(--grey);pointer-events:none;transition:all 0.25s ease}
+.form-group input:focus~label,.form-group input:not(:placeholder-shown)~label,.form-group select:focus~label,.form-group select:valid~label,.form-group textarea:focus~label,.form-group textarea:not(:placeholder-shown)~label{top:0.3rem;font-size:0.68rem;color:var(--orange);letter-spacing:0.05em}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(255,122,0,0.5);background:rgba(255,122,0,0.03);box-shadow:0 0 0 3px rgba(255,122,0,0.08)}
+.form-group.error input,.form-group.error select{border-color:rgba(255,80,80,0.6)}
+.form-group .error-msg{font-size:0.72rem;color:#ff6060;margin-top:0.3rem;display:none}
+.form-group.error .error-msg{display:block}
+.input-bar{position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--orange);border-radius:2px;transition:width 0.4s}
+.form-group input:focus~.input-bar,.form-group select:focus~.input-bar,.form-group textarea:focus~.input-bar{width:100%}
+.form-checkbox{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1.5rem}
+.form-checkbox input[type="checkbox"]{width:18px;height:18px;min-width:18px;padding:0;accent-color:var(--orange);cursor:pointer;margin-top:2px}
+.form-checkbox label{font-size:0.83rem;color:var(--grey);line-height:1.5;cursor:pointer}
+.accent-link{color:var(--orange)}.accent-link:hover{text-decoration:underline}
+.form-submit-row{display:flex;justify-content:flex-end;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,122,0,0.12)}
+.btn-submit{min-width:200px;justify-content:center;font-size:1rem;padding:1rem 2rem}
+.form-success{display:none;text-align:center;padding:2.5rem 0;animation:fadeUp 0.6s ease both}
+.form-success.show{display:block}
+.success-icon{font-size:4rem;color:var(--orange);margin-bottom:1rem;animation:successPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes successPop{from{transform:scale(0) rotate(-45deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+.form-success h3{font-family:var(--font-display);font-size:2.5rem;letter-spacing:0.05em;margin-bottom:0.75rem}
+.form-success p{color:var(--grey)}
+
+/* Optional field badge */
+.opt-badge{
+  display:inline-block;font-size:0.6rem;letter-spacing:0.06em;
+  text-transform:uppercase;color:rgba(255,255,255,0.3);
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+  border-radius:999px;padding:0.15rem 0.5rem;margin-left:0.3rem;
+  vertical-align:middle;
+}
+
+/* ════ CONTACT ════ */
+.contact-sectie{background:var(--navy);position:relative}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:3rem}
+.contact-card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem;text-align:center;backdrop-filter:blur(10px);transition:transform 0.4s var(--ease),box-shadow 0.4s,border-color 0.4s}
+.contact-card:hover{transform:translateY(-6px);border-color:rgba(255,122,0,0.3);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.contact-icon{width:56px;height:56px;background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--orange);margin:0 auto 1.2rem}
+.contact-card h4{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey);margin-bottom:0.5rem}
+.contact-card p,.contact-card a{font-size:0.95rem;color:var(--white);line-height:1.6}
+.contact-card a:hover{color:var(--orange)}
+.social-row{display:flex;justify-content:center;gap:1rem}
+.social-btn{width:48px;height:48px;border-radius:50%;background:var(--glass-bg);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--grey);transition:all 0.4s var(--ease)}
+.social-btn:hover{color:var(--orange);border-color:rgba(255,122,0,0.4);box-shadow:0 0 16px rgba(255,122,0,0.2);transform:translateY(-4px)}
+.social-btn-wa{color:#25D366!important;border-color:rgba(37,211,102,0.2)!important}
+.social-btn-wa svg{width:18px;height:18px}
+.social-btn-wa:hover{color:#25D366!important;border-color:rgba(37,211,102,0.5)!important;box-shadow:0 0 16px rgba(37,211,102,0.25)!important}
+
+/* ── FOOTER ── */
+#footer{background:var(--navy-deep);position:relative;overflow:hidden;padding:0}
+.footer-top-edge{position:relative;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(15,76,129,0.6) 20%,var(--orange) 50%,rgba(15,76,129,0.6) 80%,transparent 100%);box-shadow:0 0 30px rgba(255,122,0,0.3),0 0 60px rgba(255,122,0,0.1)}
+.footer-bg-glow{position:absolute;border-radius:50%;pointer-events:none}
+.footer-bg-glow--1{width:600px;height:600px;top:-200px;left:-100px;background:radial-gradient(circle,rgba(15,76,129,0.12) 0%,transparent 65%)}
+.footer-bg-glow--2{width:500px;height:500px;top:-150px;right:-50px;background:radial-gradient(circle,rgba(255,122,0,0.06) 0%,transparent 65%)}
+.footer-bg-glow--3{width:300px;height:300px;bottom:50px;left:40%;background:radial-gradient(circle,rgba(15,76,129,0.08) 0%,transparent 65%)}
+.footer-grid-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.5) 30%,rgba(0,0,0,0.5) 70%,transparent 100%)}
+.footer-body{position:relative;padding:5rem 0 0;z-index:1}
+.footer-brand-logo{display:inline-flex;flex-direction:column;margin-bottom:1.5rem}
+.footer-brand-logo .fd{font-family:var(--font-display);font-size:1.8rem;letter-spacing:0.22em;color:var(--white);line-height:1}
+.footer-brand-logo .fo{font-family:var(--font-display);font-size:1.4rem;letter-spacing:0.18em;color:var(--orange);text-shadow:0 0 24px rgba(255,122,0,0.4);line-height:1}
+.footer-brand-logo .fb{font-size:0.58rem;letter-spacing:0.6em;color:rgba(255,255,255,0.25);margin-top:4px}
+.footer-brand-tagline{font-size:0.85rem;color:rgba(255,255,255,0.4);line-height:1.7;margin-bottom:2rem;max-width:240px}
+.footer-brand-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:rgba(255,122,0,0.08);border:1px solid rgba(255,122,0,0.18);border-radius:999px;font-size:0.72rem;letter-spacing:0.08em;color:var(--orange);margin-bottom:2rem}
+.footer-brand-badge i{font-size:0.7rem}
+.footer-social{display:flex;gap:0.6rem;margin-top:1rem}
+.footer-social-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;font-size:0.78rem;color:rgba(255,255,255,0.35);transition:all 0.35s var(--ease)}
+.footer-social-btn:hover{color:var(--orange);border-color:rgba(255,122,0,0.4);background:rgba(255,122,0,0.08);transform:translateY(-3px);box-shadow:0 6px 20px rgba(255,122,0,0.2)}
+.footer-social-btn.wa-footer-btn{color:#25D366;border-color:rgba(37,211,102,0.2)}
+.footer-social-btn.wa-footer-btn:hover{color:#25D366;border-color:rgba(37,211,102,0.45);background:rgba(37,211,102,0.08);box-shadow:0 6px 20px rgba(37,211,102,0.2)}
+.footer-social-btn.wa-footer-btn svg{width:15px;height:15px}
+.footer-nav-title{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.6rem}
+.footer-nav-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent)}
+.footer-nav-links{display:flex;flex-direction:column;gap:0.5rem}
+.footer-nav-link{font-size:0.875rem;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:0.5rem;padding:0.25rem 0;transition:color 0.3s,gap 0.3s;position:relative}
+.footer-nav-link::before{content:'';width:0;height:1px;background:var(--orange);transition:width 0.3s;flex-shrink:0}
+.footer-nav-link:hover{color:rgba(255,255,255,0.9);gap:0.75rem}
+.footer-nav-link:hover::before{width:12px}
+.footer-contact-item{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem}
+.footer-contact-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,122,0,0.08);border:1px solid rgba(255,122,0,0.15);display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:var(--orange);flex-shrink:0;margin-top:1px}
+.footer-contact-icon.wa-fc-icon{background:rgba(37,211,102,0.08);border-color:rgba(37,211,102,0.2)}
+.footer-contact-icon.wa-fc-icon svg{width:14px;height:14px}
+.footer-contact-label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:2px}
+.footer-contact-value{font-size:0.85rem;color:rgba(255,255,255,0.7);transition:color 0.3s}
+a.footer-contact-value:hover{color:var(--orange)}
+a.footer-contact-value.wa-val{color:#25D366}
+a.footer-contact-value.wa-val:hover{color:#1ebe5a}
+.footer-awards{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.footer-award{display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0.8rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;font-size:0.7rem;color:rgba(255,255,255,0.35);letter-spacing:0.04em}
+.footer-award i{color:var(--orange);font-size:0.7rem}
+.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:4rem;padding-bottom:4rem}
+.footer-divider{position:relative;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06) 20%,rgba(255,122,0,0.12) 50%,rgba(255,255,255,0.06) 80%,transparent);margin:0 0 2rem}
+.footer-divider::before{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px rgba(255,122,0,0.6)}
+.footer-bottom{position:relative;padding:1.5rem 0 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;z-index:1}
+.footer-bottom-left{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.25)}
+.footer-copy span{color:rgba(255,122,0,0.5)}
+.footer-legal-links{display:flex;gap:1.25rem}
+.footer-legal-links a{font-size:0.75rem;color:rgba(255,255,255,0.25);transition:color 0.3s}
+.footer-legal-links a:hover{color:rgba(255,255,255,0.6)}
+.footer-bottom-right{display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;color:rgba(255,255,255,0.2);letter-spacing:0.04em}
+.footer-bottom-right .dot-accent{width:4px;height:4px;border-radius:50%;background:var(--orange);opacity:0.5;animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.4);opacity:1}}
+
+/* ── FLOATING BUTTONS ── */
+.floating-buttons{position:fixed;bottom:2rem;right:2rem;display:flex;flex-direction:column;gap:0.7rem;z-index:800;align-items:flex-end}
+.floating-card{width:72px;height:80px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;position:relative;overflow:hidden;transform:translateY(120px);opacity:0;transition:transform 0.55s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s,box-shadow 0.3s;cursor:pointer;border:none;-webkit-tap-highlight-color:transparent}
+.floating-card::after{content:'';position:absolute;inset:0;border-radius:18px;background:rgba(255,255,255,0.1);opacity:0;transition:opacity 0.3s}
+.floating-card:hover::after{opacity:1}
+.floating-card.show{transform:translateY(0);opacity:1}
+.floating-card:hover{transform:translateY(-4px) scale(1.06)}
+.floating-card:active{transform:scale(0.93)!important}
+.floating-wa{background:linear-gradient(155deg,#28D86A 0%,#1aad55 50%,#0f8a40 100%);box-shadow:0 6px 24px rgba(37,211,102,0.5),inset 0 1px 0 rgba(255,255,255,0.2);transition-delay:0.08s}
+.floating-wa.show{transition-delay:0.08s}
+.floating-wa:hover{box-shadow:0 10px 36px rgba(37,211,102,0.7),inset 0 1px 0 rgba(255,255,255,0.25)!important}
+.fc-wa-logo{width:38px;height:38px;flex-shrink:0}
+.fc-label{font-size:0.58rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.92);line-height:1}
+.floating-cta{background:linear-gradient(155deg,#FF8F20 0%,#FF6A00 55%,#d45500 100%);box-shadow:0 6px 24px rgba(255,122,0,0.55),inset 0 1px 0 rgba(255,255,255,0.2)}
+.floating-cta:hover{box-shadow:0 10px 36px rgba(255,122,0,0.75),inset 0 1px 0 rgba(255,255,255,0.25)!important}
+.fc-aanvr-art{width:36px;height:36px;flex-shrink:0}
+.fc-pulse{position:absolute;top:8px;right:8px;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 4px rgba(255,255,255,0.8);animation:fcPulse 2s ease-in-out infinite}
+@keyframes fcPulse{0%,100%{transform:scale(1);opacity:0.9}50%{transform:scale(1.6);opacity:0.3}}
+
+/* ── REVEAL ── */
+.reveal-up{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-up.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+[data-delay="100"]{transition-delay:0.1s!important}
+[data-delay="200"]{transition-delay:0.2s!important}
+[data-delay="300"]{transition-delay:0.3s!important}
+[data-delay="400"]{transition-delay:0.4s!important}
+[data-delay="500"]{transition-delay:0.5s!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── WA pulse in form ── */
+.wa-pulse{display:block;width:10px;height:10px;background:#fff;border-radius:50%;opacity:0.8;animation:waPulse 1.8s ease-in-out infinite}
+@keyframes waPulse{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.4);opacity:0.4}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.footer-inner{grid-template-columns:1fr 1fr;gap:3rem}.form-contact-grid{grid-template-columns:1fr}.form-contact-side{grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}}
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr;gap:2rem}.hero-contract-stage{display:none}}
+@media(max-width:900px){.over-grid{grid-template-columns:1fr;gap:3rem}.over-visual{height:280px}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.hero{padding:6rem 1.5rem 4rem}.hero-ctas{flex-direction:column}.hero-stats{flex-direction:column;gap:1rem}.stat-divider{width:40px;height:1px}.form-wrapper{padding:1.5rem 1.25rem}.footer-inner{grid-template-columns:1fr;gap:2rem}.footer-bottom{flex-direction:column;text-align:center}.footer-bottom-left{flex-direction:column;gap:0.75rem}.over-visual{display:none}#navbar{padding:1.2rem 1.5rem}.testimonial-card{flex:0 0 300px}.menu-panel{padding:3rem 2rem}.form-row{grid-template-columns:1fr}.form-contact-side{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- SVG DEFS -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="wa-logo" viewBox="0 0 48 48">
+    <path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
+    <path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/>
+  </symbol>
+</svg>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="scroll-progress"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+<div class="pre-bg"></div>
+<div class="pre-content">
+<div class="pre-ring pre-ring--1"></div>
+<div class="pre-ring pre-ring--2"></div>
+<div class="pre-ring pre-ring--3"></div>
+<div class="pre-logo">
+<span class="pre-logo-direct">DIRECT</span>
+<span class="pre-logo-onderweg">ONDERWEG</span>
+<span class="pre-logo-bv">BV</span>
+</div>
+<div class="pre-tagline">Premium Auto Lease</div>
+<div class="pre-bar"><div class="pre-bar-fill"></div></div>
+</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="navbar-glass"></div>
+  <a href="#home" class="nav-logo">
+    <div class="logo-wordmark">
+      <span class="logo-direct">DIRECT</span>
+      <span class="logo-onderweg">ONDERWEG</span>
+    </div>
+    <span class="logo-bv">BV &nbsp;·&nbsp; Premium Auto Lease</span>
+    <span class="logo-accent"></span>
+  </a>
+  <div class="nav-links">
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#aanvragen" class="nav-link nav-link-cta">Aanvragen</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+31858227223" class="nav-phone">
+      <i class="fa-solid fa-phone"></i>
+      +31 85 822 72 23
+    </a>
+<button class="hamburger" id="hamburger" aria-label="Menu openen">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="overflow:visible;display:block;">
+    <line class="hb-line hb-line-top" x1="4" y1="7"  x2="20" y2="7"/>
+    <line class="hb-line hb-line-mid" x1="4" y1="12" x2="20" y2="12"/>
+    <line class="hb-line hb-line-bot" x1="4" y1="17" x2="20" y2="17"/>
+  </svg>
+</button>
+  </div>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div id="menu-overlay">
+<div class="menu-backdrop" id="menu-backdrop"></div>
+<div class="menu-panel">
+<div class="menu-accent-line"></div>
+<button class="menu-close" id="menu-close"><i class="fa-solid fa-xmark"></i></button>
+<div class="menu-logo-small"><span class="t1">DIRECT </span><span class="t2">ONDERWEG</span></div>
+<nav class="overlay-nav">
+<a href="#home" class="overlay-link"><span class="ol-num">01</span>Home<span class="ol-bar"></span></a>
+<a href="#aanvragen" class="overlay-link"><span class="ol-num">02</span>Aanvragen<span class="ol-bar"></span></a>
+<a href="#contact" class="overlay-link"><span class="ol-num">03</span>Contact<span class="ol-bar"></span></a>
+</nav>
+<div class="menu-divider"></div>
+<div class="menu-footer">
+<a href="mailto:info@directonderwegbv.nl"><i class="fa-solid fa-envelope"></i>info@directonderwegbv.nl</a>
+<a href="tel:+31858227223"><i class="fa-solid fa-phone"></i>+31 85 822 72 23</a>
+<a href="https://wa.me/31858227223">
+  <svg class="menu-footer-wa-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+  WhatsApp ons direct
+</a>
+<div class="menu-social">
+<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="#"><i class="fa-brands fa-instagram"></i></a>
+<a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+<a href="https://wa.me/31858227223" class="wa-social-btn">
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<div class="hero-bg">
+<div class="hero-gradient"></div>
+<canvas id="hero-canvas"></canvas>
+</div>
+
+<div class="hero-inner">
+  <div class="hero-content">
+    <div class="hero-badge reveal-up"><i class="fa-solid fa-shield-check"></i><span>Zakelijke lease specialist · Geen BKR vereist</span></div>
+    <h1 class="hero-title reveal-up">
+      <span class="line">Zakelijk rijden</span>
+      <span class="line accent-text">zonder gedoe.</span>
+      <span class="line">Binnen 48 uur</span>
+      <span class="line">op de weg.</span>
+    </h1>
+    <div class="hero-usp-list reveal-up">
+      <div class="hero-usp-item"><i class="fa-solid fa-check"></i><span>Geen BKR-registratie nodig — geschikt voor ZZP'ers en startende BV's</span></div>
+      <div class="hero-usp-item"><i class="fa-solid fa-check"></i><span>All-in operational lease met vaste maandlast — nooit verrassingen</span></div>
+      <div class="hero-usp-item"><i class="fa-solid fa-check"></i><span>Financial en short lease beschikbaar — looptijden van 1 t/m 60 maanden</span></div>
+      <div class="hero-usp-item"><i class="fa-solid fa-check"></i><span>Scherpe fiscale voordelen — maximale BTW- en bijtellingsoptimalisatie</span></div>
+    </div>
+    <div class="hero-ctas reveal-up">
+      <a href="#aanvragen" class="btn btn-primary"><span>Vraag je lease aan</span><i class="fa-solid fa-arrow-right"></i></a>
+      <a href="https://wa.me/31858227223" class="btn btn-ghost btn-wa">
+        <svg class="wa-btn-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+        <span>WhatsApp ons</span>
+      </a>
+    </div>
+    <div class="hero-stats reveal-up">
+      <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Jaar ervaring</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num">350+</span><span class="stat-label">Ondernemers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num">48u</span><span class="stat-label">Gemiddelde respons</span></div>
+    </div>
+  </div>
+
+  <div class="hero-contract-stage reveal-right">
+    <div class="contract-glow-bg"></div>
+    <div class="contract-doc-wrap">
+      <div class="contract-paper-stack">
+        <div class="contract-paper-back"></div>
+        <div class="contract-paper-mid"></div>
+        <div class="contract-paper">
+          <div class="cp-header">
+            <div class="cp-logo-mark"><span class="cpl1">DIRECT</span><span class="cpl2">ONDERWEG BV</span></div>
+            <div class="cp-badge-stamp"><i class="fa-solid fa-shield-halved"></i><span>Gecertificeerd</span></div>
+          </div>
+          <div class="cp-title">Leaseovereenkomst</div>
+          <div class="cp-doc-title">OPERATIONAL<br>LEASE</div>
+          <div class="cp-row"><span class="cp-row-label">Klant</span><span class="cp-row-val cp-typed">Uw Onderneming BV</span></div>
+          <div class="cp-row"><span class="cp-row-label">Voertuig</span><span class="cp-row-val">BMW 5-serie · 2024</span></div>
+          <div class="cp-row"><span class="cp-row-label">Looptijd</span><span class="cp-row-val">48 maanden</span></div>
+          <div class="cp-row"><span class="cp-row-label">Maandlast</span><span class="cp-row-val orange big">€ 749 / mnd</span></div>
+          <div class="cp-row"><span class="cp-row-label">Inclusief</span><span class="cp-row-val">Onderhoud · Verzekering · BPM</span></div>
+          <div class="cp-divider"></div>
+          <div class="cp-progress">
+            <div class="cp-prog-label"><span>Aanvraagstatus</span><span>78%</span></div>
+            <div class="cp-prog-track"><div class="cp-prog-fill"></div></div>
+          </div>
+          <div class="cp-divider"></div>
+          <div class="cp-sig-area">
+            <div class="cp-sig-block">
+              <svg class="cp-sig-svg" viewBox="0 0 120 36" fill="none"><path d="M8 28 C18 10, 26 8, 32 18 C38 28, 44 6, 52 16 C60 26, 62 14, 70 20 C78 26, 82 10, 92 18 C96 22, 100 20, 112 22"/></svg>
+              <div class="cp-sig-line"></div>
+              <span class="cp-sig-label">Adviseur handtekening</span>
+            </div>
+            <div class="cp-seal"><i class="fa-solid fa-check"></i><span>Goedgekeurd</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scroll-indicator"><div class="scroll-dot"></div><span>Scroll</span></div>
+<div class="hero-bottom-fade"></div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten" class="section diensten" style="padding-top:5rem">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Wat wij bieden</span>
+<h2>Onze <span class="accent-text">Leasevormen</span></h2>
+<p>Drie opties, één doel: u zorgeloos op weg</p>
+</div>
+<div class="cards-grid">
+<div class="lease-card reveal-up" data-delay="0">
+<div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+<h3>Financial Lease</h3>
+<p>Word economisch eigenaar van je auto zonder hoge investeringen. Ideaal voor ondernemers die zekerheid en eigendom willen.</p>
+<ul class="card-features">
+<li><i class="fa-solid fa-check"></i> Eigendom op termijn</li>
+<li><i class="fa-solid fa-check"></i> Fiscaal voordelig</li>
+<li><i class="fa-solid fa-check"></i> Geen hoge startinvestering</li>
+<li><i class="fa-solid fa-check"></i> Balansactivering mogelijk</li>
+</ul>
+<a href="#aanvragen" class="card-cta">Aanvragen <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+<div class="lease-card lease-card--featured reveal-up" data-delay="100">
+<div class="card-badge">Populair</div>
+<div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+<h3>Short Lease</h3>
+<p>Flexibel rijden zonder langdurige verplichtingen. Perfect bij tijdelijke mobiliteitsbehoefte of een snelle start.</p>
+<ul class="card-features">
+<li><i class="fa-solid fa-check"></i> Korte looptijden</li>
+<li><i class="fa-solid fa-check"></i> Maximale flexibiliteit</li>
+<li><i class="fa-solid fa-check"></i> Direct beschikbaar</li>
+<li><i class="fa-solid fa-check"></i> Geen BKR vereist</li>
+</ul>
+<a href="#aanvragen" class="card-cta">Aanvragen <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+<div class="lease-card reveal-up" data-delay="200">
+<div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+<h3>Operational Lease</h3>
+<p>Zorgeloos onderweg dankzij all-in lease: onderhoud, verzekering en belasting zijn volledig inbegrepen.</p>
+<ul class="card-features">
+<li><i class="fa-solid fa-check"></i> All-in pakket</li>
+<li><i class="fa-solid fa-check"></i> Onderhoud inbegrepen</li>
+<li><i class="fa-solid fa-check"></i> Verzekering inbegrepen</li>
+<li><i class="fa-solid fa-check"></i> Vaste maandlast</li>
+</ul>
+<a href="#aanvragen" class="card-cta">Aanvragen <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="road-scene-wrapper">
+  <canvas class="city-road-canvas" id="road-canvas-1"></canvas>
+</div>
+
+<!-- OVER ONS -->
+<section id="over-ons" class="section over-ons" style="padding-top:4rem">
+<div class="container">
+<div class="over-grid">
+<div class="over-visual reveal-left">
+<div class="over-bg-circle"></div>
+<div class="over-car-wrap"><img src="auto.png"></div>
+<div class="over-card-stack">
+<div class="over-card oc1"><i class="fa-solid fa-medal"></i><span>Premium service</span></div>
+<div class="over-card oc2"><i class="fa-solid fa-handshake"></i><span>Persoonlijk advies</span></div>
+<div class="over-card oc3"><i class="fa-solid fa-car"></i><span>Groot wagenpark</span></div>
+</div>
+</div>
+<div class="over-text reveal-right">
+<span class="section-label">Over ons</span>
+<h2>Hey, wij zijn <span class="accent-text">Direct Onderweg</span></h2>
+<p class="over-lead">Specialist in zakelijke leaseoplossingen zonder BKR-registratie</p>
+<p>Met meer dan een decennium aan expertise helpen wij ondernemers aan de perfecte leaseoplossing. Wij begrijpen dat elke ondernemer uniek is en bieden daarom maatwerk dat écht bij u past. Van startende ZZP'er tot gevestigde BV — wij vinden altijd een passende oplossing.</p>
+<div class="counters-row">
+<div class="counter-box"><div class="counter-num-wrap"><span class="counter-num" data-target="10">0</span><span class="counter-suffix">+</span></div><span class="counter-label">Jaar ervaring</span></div>
+<div class="counter-box"><div class="counter-num-wrap"><span class="counter-num" data-target="350">0</span><span class="counter-suffix">+</span></div><span class="counter-label">Tevreden ondernemers</span></div>
+<div class="counter-box"><div class="counter-num-wrap"><span class="counter-num" data-target="100">0</span><span class="counter-suffix">%</span></div><span class="counter-label">Leasevrijheid</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- USP — LIGHT THEME -->
+<section class="section usp-sectie" style="padding-top:4rem">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Waarom wij</span>
+<h2 style="color:var(--light-text)">Uw voordelen bij <span class="accent-text">Direct Onderweg</span></h2>
+</div>
+<div class="usp-grid">
+<div class="usp-box reveal-up" data-delay="0"><div class="usp-icon-wrap"><i class="fa-solid fa-piggy-bank"></i></div><h4>Fiscale voordelen</h4><p>Maximaal profiteren van fiscale aftrekposten en BTW-voordelen voor uw onderneming.</p></div>
+<div class="usp-box reveal-up" data-delay="100"><div class="usp-icon-wrap"><i class="fa-solid fa-sliders"></i></div><h4>Flexibele voorwaarden</h4><p>Looptijden en voorwaarden volledig afgestemd op uw bedrijfsbehoeften en financiële situatie.</p></div>
+<div class="usp-box reveal-up" data-delay="200"><div class="usp-icon-wrap"><i class="fa-solid fa-car-side"></i></div><h4>Uitgebreid wagenpark</h4><p>Van compacte zakenauto tot luxe executive: wij hebben de auto die bij u past.</p></div>
+<div class="usp-box reveal-up" data-delay="300"><div class="usp-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div><h4>Geen BKR vereist</h4><p>Zakelijke leaseoplossingen zonder BKR-toetsing voor zelfstandigen en startende bedrijven.</p></div>
+<div class="usp-box reveal-up" data-delay="400"><div class="usp-icon-wrap"><i class="fa-solid fa-headset"></i></div><h4>Persoonlijk contact</h4><p>Altijd een vaste adviseur die uw situatie kent van aanvraag tot sleuteloverdracht.</p></div>
+<div class="usp-box reveal-up" data-delay="500"><div class="usp-icon-wrap"><i class="fa-solid fa-rocket"></i></div><h4>Snel op weg</h4><p>Snelle goedkeuring en levering. Gemiddeld binnen 48 uur reactie op uw aanvraag.</p></div>
+</div>
+</div>
+</section>
+
+<div class="road-scene-wrapper">
+  <canvas class="city-road-canvas" id="road-canvas-2"></canvas>
+</div>
+
+<!-- MERKEN — WHITE THEME -->
+<section class="merken-sectie" style="padding-top:4rem">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Ons aanbod</span>
+<h2 style="color:var(--light-text)">Premium <span class="accent-text">Automerken</span></h2>
+<p style="color:var(--light-muted)">Europees top — voor de veeleisende ondernemer</p>
+</div>
+</div>
+<div class="brands-track-wrap">
+  <div class="brands-fade-left"></div>
+  <div class="brands-fade-right"></div>
+  <div class="brands-row brands-row--fwd" id="brands-fwd">
+    <div class="brand-item"><div class="brand-logo-svg"><img src="Audi.png" width="100"></div><span class="brand-name">Audi</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="BMW.png" width="100"></div><span class="brand-name">BMW</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="MB.png" width="80"></div><span class="brand-name">Mercedes</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="LR.png" width="80"></div><span class="brand-name">Land Rover</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="tesla.png" width="100"></div><span class="brand-name">Tesla</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="Volvo.png" width="100"></div><span class="brand-name">Volvo</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="Lexus.png" width="110"></div><span class="brand-name">Lexus</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="Audi.png" width="100"></div><span class="brand-name">Audi</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="BMW.png" width="100"></div><span class="brand-name">BMW</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="MB.png" width="80"></div><span class="brand-name">Mercedes</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="LR.png" width="80"></div><span class="brand-name">Land Rover</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="tesla.png" width="80"></div><span class="brand-name">Tesla</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="Volvo.png" width="100"></div><span class="brand-name">Volvo</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="Lexus.png" width="110"></div><span class="brand-name">Lexus</span><div class="brand-dot"></div></div>
+  </div>
+  <div class="brands-row brands-row--rev" id="brands-rev">
+    <div class="brand-item"><div class="brand-logo-svg"><img src="jaguar.png" width="80"></div><span class="brand-name">Jaguar</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="VW.png" width="80"></div><span class="brand-name">Volkswagen</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="ps.png" width="80"></div><span class="brand-name">Polestar</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="LR.png" width="80"></div><span class="brand-name">Land Rover</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="jaguar.png" width="80"></div><span class="brand-name">Jaguar</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="VW.png" width="80"></div><span class="brand-name">Volkswagen</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="ps.png" width="80"></div><span class="brand-name">Polestar</span><div class="brand-dot"></div></div>
+    <div class="brand-item"><div class="brand-logo-svg"><img src="LR.png" width="80"></div><span class="brand-name">Land Rover</span><div class="brand-dot"></div></div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS — LIGHT THEME -->
+<section class="section testimonials-sectie" style="padding-top:4rem">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Ervaringen</span>
+<h2 style="color:var(--light-text)">Wat onze <span class="accent-text">klanten</span> zeggen</h2>
+</div>
+<div class="testimonials-track-wrap reveal-up">
+<div class="testimonials-track" id="t-track">
+<div class="testimonial-card"><div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testimonial-text">"Via Direct Onderweg reed ik binnen een week in een prachtige BMW 5-serie. Geen gedoe, geen BKR-problemen. Gewoon service op het hoogste niveau."</p><div class="testimonial-author"><div class="author-avatar">MV</div><div><div class="author-name">Marco Visser</div><div class="author-company">Visser Techniek BV</div></div></div></div>
+<div class="testimonial-card"><div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testimonial-text">"Als ZZP'er dacht ik dat lease voor mij niet mogelijk was. Direct Onderweg heeft dat idee volledig veranderd. Persoonlijk advies en supersnelle afhandeling."</p><div class="testimonial-author"><div class="author-avatar">SB</div><div><div class="author-name">Sandra Bakker</div><div class="author-company">SB Advies &amp; Coaching</div></div></div></div>
+<div class="testimonial-card"><div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testimonial-text">"Al 3 auto's via Direct Onderweg geleast. Ze kennen mijn situatie, denken mee en komen altijd met de beste deal. Geen andere partij meer nodig."</p><div class="testimonial-author"><div class="author-avatar">RJ</div><div><div class="author-name">Rik Jansen</div><div class="author-company">Jansen Bouw &amp; Renovatie</div></div></div></div>
+<div class="testimonial-card"><div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div><p class="testimonial-text">"Operational lease via Direct Onderweg: alles all-in, vaste maandlast, nooit verrassingen. Mijn Audi A6 rijdt als een droom en de service is uitstekend."</p><div class="testimonial-author"><div class="author-avatar">LH</div><div><div class="author-name">Lisa Hoekstra</div><div class="author-company">LH Consultancy</div></div></div></div>
+<div class="testimonial-card"><div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testimonial-text">"Startende ondernemer met een droom: een Mercedes. Direct Onderweg maakte het mogelijk. Professioneel, eerlijk en altijd bereikbaar. Absolute aanrader!"</p><div class="testimonial-author"><div class="author-avatar">TK</div><div><div class="author-name">Tom Kok</div><div class="author-company">Kok Digital Agency</div></div></div></div>
+</div>
+</div>
+<div class="testimonial-nav reveal-up">
+<button class="t-nav-btn" id="t-prev"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="t-nav-btn" id="t-next"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+
+<!-- FAQ — LIGHT THEME -->
+<section class="section faq-sectie">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Veelgestelde vragen</span>
+<h2 style="color:var(--light-text)">Alles wat u wilt <span class="accent-text">weten</span></h2>
+</div>
+<div class="faq-list reveal-up">
+<div class="faq-item"><div class="faq-q">Wat is het verschil tussen financial en operational lease?<i class="fa-solid fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Bij financial lease wordt u economisch eigenaar van de auto en staat deze op de balans. Bij operational lease blijft de auto eigendom van de leasemaatschappij en zijn alle kosten (onderhoud, verzekering, belasting) inbegrepen in één vaste maandlast.</div></div></div>
+<div class="faq-item"><div class="faq-q">Heb ik een BKR-registratie nodig voor zakelijke lease?<i class="fa-solid fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Nee! Direct Onderweg is gespecialiseerd in zakelijke leaseoplossingen zonder BKR-toetsing. Dit maakt ons aantrekkelijk voor zelfstandige ondernemers, startende bedrijven en ZZP'ers.</div></div></div>
+<div class="faq-item"><div class="faq-q">Hoe snel kan ik in een auto rijden na de aanvraag?<i class="fa-solid fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Na goedkeuring streven wij naar levering binnen 5–10 werkdagen. Bij short lease kan dit zelfs binnen 48 uur. U ontvangt altijd binnen 24 uur een reactie op uw aanvraag.</div></div></div>
+<div class="faq-item"><div class="faq-q">Welke documenten heb ik nodig voor een leaseaanvraag?<i class="fa-solid fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Voor zakelijke lease heeft u doorgaans nodig: geldig rijbewijs, KVK-uittreksel, recente jaarrekening of inkomensverklaring, en een bankafschrift. Wij begeleiden u stap voor stap.</div></div></div>
+<div class="faq-item"><div class="faq-q">Kan ik ook elektrische of hybride auto's leasen?<i class="fa-solid fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Zeker! Wij bieden een uitgebreid aanbod elektrische en hybride voertuigen, waaronder Tesla, Volvo, BMW en Mercedes-Benz, fiscaal extra aantrekkelijk dankzij de gunstige bijtellingsregeling.</div></div></div>
+<div class="faq-item"><div class="faq-q">Wat zijn de minimale en maximale looptijden?<i class="fa-solid fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Wij bieden looptijden van 1 maand (short lease) tot 60 maanden. De meest gekozen looptijden zijn 24, 36 en 48 maanden. Wij passen aan op uw specifieke wensen.</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FORMULIER — VOLLEDIG ZICHTBAAR (geen wizard)
+════════════════════════════════════════ -->
+<section id="aanvragen" class="section formulier-sectie" style="padding-top:4rem">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Direct aanvragen</span>
+<h2>Lease <span class="accent-text">Aanvragen</span></h2>
+<p>Vul het formulier volledig in — wij nemen binnen 24 uur contact op</p>
+</div>
+
+<div class="form-contact-grid reveal-up">
+  <!-- ── FULL FORM ── -->
+  <div class="form-wrapper">
+    <div class="full-form-title"><i class="fa-solid fa-file-signature"></i> Leaseaanvraag</div>
+    <p class="full-form-subtitle">Velden met * zijn verplicht. Overige velden helpen ons een beter aanbod te doen.</p>
+
+    <form id="lease-form" novalidate>
+
+      <!-- SECTIE 1: Bedrijfsgegevens -->
+      <div class="form-section-title"><i class="fa-solid fa-building"></i> Bedrijfsgegevens</div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="bedrijfsnaam" name="bedrijfsnaam" required placeholder=" "/>
+          <label for="bedrijfsnaam">Bedrijfsnaam *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul uw bedrijfsnaam in</span>
+        </div>
+        <div class="form-group">
+          <input type="text" id="kvk" name="kvk" required placeholder=" " pattern="\d{8}"/>
+          <label for="kvk">KVK-nummer *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul een geldig 8-cijferig KVK-nummer in</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <select id="type-lease" name="type-lease" required>
+            <option value="" disabled selected></option>
+            <option value="financial">Financial Lease</option>
+            <option value="short">Short Lease</option>
+            <option value="operational">Operational Lease</option>
+          </select>
+          <label for="type-lease">Type lease *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Kies een leasetype</span>
+        </div>
+        <div class="form-group">
+          <input type="number" id="aantal-autos" name="aantal-autos" required placeholder=" " min="1"/>
+          <label for="aantal-autos">Aantal auto's *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul het gewenste aantal in</span>
+        </div>
+      </div>
+
+      <!-- SECTIE 2: Contactgegevens -->
+      <div class="form-section-title"><i class="fa-solid fa-user"></i> Contactgegevens</div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="contactpersoon" name="contactpersoon" required placeholder=" "/>
+          <label for="contactpersoon">Contactpersoon *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul uw naam in</span>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="telefoon" name="telefoon" required placeholder=" "/>
+          <label for="telefoon">Telefoonnummer *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul een geldig telefoonnummer in</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="email" id="email" name="email" required placeholder=" "/>
+          <label for="email">E-mailadres *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul een geldig e-mailadres in</span>
+        </div>
+        <div class="form-group">
+          <input type="text" id="rijbewijs" name="rijbewijs" required placeholder=" "/>
+          <label for="rijbewijs">Rijbewijsnummer *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Vul uw rijbewijsnummer in</span>
+        </div>
+      </div>
+
+      <!-- SECTIE 3: Voertuiggegevens -->
+      <div class="form-section-title"><i class="fa-solid fa-car"></i> Voertuiggegevens <span class="opt-badge">optioneel</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" id="kenteken" name="kenteken" placeholder=" "/>
+          <label for="kenteken">Kenteken voertuig</label>
+          <span class="input-bar"></span>
+        </div>
+        <div class="form-group">
+          <input type="number" id="kilometerstand" name="kilometerstand" placeholder=" " min="0"/>
+          <label for="kilometerstand">Kilometerstand</label>
+          <span class="input-bar"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="number" id="aanschafprijs" name="aanschafprijs" placeholder=" " min="0"/>
+          <label for="aanschafprijs">Aanschafprijs (€)</label>
+          <span class="input-bar"></span>
+        </div>
+        <div class="form-group">
+          <input type="number" id="aanbetaling" name="aanbetaling" placeholder=" " min="0"/>
+          <label for="aanbetaling">Aanbetaling (€)</label>
+          <span class="input-bar"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <select id="btw-marge" name="btw-marge">
+            <option value="" disabled selected></option>
+            <option value="btw">BTW-auto</option>
+            <option value="marge">Marge-auto</option>
+          </select>
+          <label for="btw-marge">BTW / Marge voertuig</label>
+          <span class="input-bar"></span>
+        </div>
+        <div class="form-group">
+          <input type="text" id="automerk" name="automerk" placeholder=" "/>
+          <label for="automerk">Gewenst automerk / model</label>
+          <span class="input-bar"></span>
+        </div>
+      </div>
+
+      <!-- SECTIE 4: Leasedetails -->
+      <div class="form-section-title"><i class="fa-solid fa-file-contract"></i> Leasedetails</div>
+      <div class="form-row">
+        <div class="form-group">
+          <select id="looptijd" name="looptijd" required>
+            <option value="" disabled selected></option>
+            <option value="12">12 maanden</option>
+            <option value="24">24 maanden</option>
+            <option value="36">36 maanden</option>
+            <option value="48">48 maanden</option>
+            <option value="60">60 maanden</option>
+          </select>
+          <label for="looptijd">Gewenste looptijd *</label>
+          <span class="input-bar"></span>
+          <span class="error-msg">Kies een looptijd</span>
+        </div>
+        <div class="form-group">
+          <input type="text" id="intermediair" name="intermediair" placeholder=" "/>
+          <label for="intermediair">Naam intermediair</label>
+          <span class="input-bar"></span>
+        </div>
+      </div>
+      <div class="form-group full" style="margin-bottom:1.25rem">
+        <textarea id="wensen" name="wensen" rows="4" placeholder=" "></textarea>
+        <label for="wensen">Specifieke wensen of vragen</label>
+        <span class="input-bar"></span>
+      </div>
+
+      <!-- Privacy + Submit -->
+      <div class="form-checkbox">
+        <input type="checkbox" id="privacy" name="privacy" required/>
+        <label for="privacy">Ik ga akkoord met de verwerking van mijn gegevens conform het <a href="#" class="accent-link">privacybeleid</a> *</label>
+      </div>
+
+      <div class="form-submit-row">
+        <button type="submit" class="btn btn-primary btn-submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Aanvraag versturen</span>
+        </button>
+      </div>
+
+      <!-- Success state -->
+      <div class="form-success" id="form-success">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>Aanvraag verzonden!</h3>
+        <p>Wij nemen binnen 24 uur contact met u op. U kunt ons ook direct bereiken via WhatsApp.</p>
+        <a href="https://wa.me/31858227223" class="btn btn-primary" style="margin:1.5rem auto 0;display:inline-flex;gap:0.6rem">
+          <svg style="width:20px;height:20px;flex-shrink:0" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="rgba(255,255,255,0.9)" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="#FF7A00" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+          WhatsApp ons direct
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- SIDE CARDS -->
+  <div class="form-contact-side">
+    <div class="contact-side-card">
+      <div class="contact-side-icon"><i class="fa-solid fa-phone"></i></div>
+      <div class="contact-side-label">Telefoon</div>
+      <div class="contact-side-value"><a href="tel:+31858227223">+31 85 822 72 23</a></div>
+      <div class="contact-side-hours">Ma – Vr: 09:00 – 18:00</div>
+    </div>
+    <div class="contact-side-card">
+      <div class="contact-side-icon"><i class="fa-solid fa-envelope"></i></div>
+      <div class="contact-side-label">E-mail</div>
+      <div class="contact-side-value"><a href="mailto:info@directonderwegbv.nl">info@directonderwegbv.nl</a></div>
+      <div class="contact-side-hours">Reactie binnen 24 uur</div>
+    </div>
+    <div class="contact-side-card">
+      <div class="contact-side-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <div class="contact-side-label">Adres</div>
+      <div class="contact-side-value">Trasmolenlaan 12<br>3447 GZ Woerden</div>
+    </div>
+    <div class="wa-side-card">
+      <h4>
+        <svg class="wa-icon-sm" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+        Direct via WhatsApp
+      </h4>
+      <p>Stel uw vraag direct en ontvang binnen enkele minuten een persoonlijk antwoord van uw adviseur.</p>
+      <a href="https://wa.me/31858227223?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20zakelijke%20lease." class="btn-wa-full">
+        <svg class="wa-btn-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="rgba(255,255,255,0.95)" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="#25D366" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+        Start WhatsApp gesprek
+        <span class="wa-pulse"></span>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-sectie">
+<div class="container">
+<div class="section-header reveal-up">
+<span class="section-label">Bereikbaar</span>
+<h2>Neem <span class="accent-text">Contact</span> op</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-card reveal-up" data-delay="0"><div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div><h4>Adres</h4><p>Trasmolenlaan 12<br>3447 GZ Woerden</p></div>
+<div class="contact-card reveal-up" data-delay="100"><div class="contact-icon"><i class="fa-solid fa-envelope"></i></div><h4>E-mail</h4><a href="mailto:info@directonderwegbv.nl">info@directonderwegbv.nl</a></div>
+<div class="contact-card reveal-up" data-delay="200"><div class="contact-icon"><i class="fa-solid fa-phone"></i></div><h4>Telefoon</h4><a href="tel:+31858227223">+31 85 822 72 23</a></div>
+<div class="contact-card reveal-up" data-delay="300" style="border-color:rgba(37,211,102,0.2)">
+  <div class="contact-icon" style="background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.25)">
+    <svg style="width:22px;height:22px" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+  </div>
+  <h4>WhatsApp</h4>
+  <a href="https://wa.me/31858227223" style="color:#25D366">Start gesprek</a>
+</div>
+</div>
+<div class="social-row reveal-up">
+<a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://wa.me/31858227223" class="social-btn social-btn-wa">
+  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top-edge"></div>
+  <div class="footer-bg-glow footer-bg-glow--1"></div>
+  <div class="footer-bg-glow footer-bg-glow--2"></div>
+  <div class="footer-bg-glow footer-bg-glow--3"></div>
+  <div class="footer-grid-pattern"></div>
+  <div class="footer-body">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="#home" class="footer-brand-logo"><span class="fd">DIRECT</span><span class="fo">ONDERWEG</span><span class="fb">BV</span></a>
+          <p class="footer-brand-tagline">Uw vertrouwde partner in zakelijke leaseoplossingen voor de moderne ondernemer.</p>
+          <div class="footer-brand-badge"><i class="fa-solid fa-shield-check"></i> Gecertificeerd leasepartner</div>
+          <div class="footer-awards">
+            <div class="footer-award"><i class="fa-solid fa-star"></i> 10+ jaar ervaring</div>
+            <div class="footer-award"><i class="fa-solid fa-users"></i> 350+ klanten</div>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://wa.me/31858227223" class="footer-social-btn wa-footer-btn">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-nav-title">Diensten</div>
+          <div class="footer-nav-links">
+            <a href="#diensten" class="footer-nav-link">Financial Lease</a>
+            <a href="#diensten" class="footer-nav-link">Short Lease</a>
+            <a href="#diensten" class="footer-nav-link">Operational Lease</a>
+            <a href="#aanvragen" class="footer-nav-link">Lease aanvragen</a>
+          </div>
+          <div class="footer-nav-title" style="margin-top:2rem">Navigatie</div>
+          <div class="footer-nav-links">
+            <a href="#home" class="footer-nav-link">Home</a>
+            <a href="#over-ons" class="footer-nav-link">Over ons</a>
+            <a href="#contact" class="footer-nav-link">Contact</a>
+            <a href="#" class="footer-nav-link">Privacybeleid</a>
+            <a href="#" class="footer-nav-link">Algemene voorwaarden</a>
+          </div>
+        </div>
+        <div></div>
+        <div>
+          <div class="footer-nav-title">Contact</div>
+          <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div><div><div class="footer-contact-label">Adres</div><div class="footer-contact-value">Trasmolenlaan 12<br>3447 GZ Woerden</div></div></div>
+          <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div><div><div class="footer-contact-label">E-mail</div><a href="mailto:info@directonderwegbv.nl" class="footer-contact-value">info@directonderwegbv.nl</a></div></div>
+          <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div><div><div class="footer-contact-label">Telefoon</div><a href="tel:+31858227223" class="footer-contact-value">+31 85 822 72 23</a></div></div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon wa-fc-icon">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/><path fill="white" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/></svg>
+            </div>
+            <div><div class="footer-contact-label">WhatsApp</div><a href="https://wa.me/31858227223" class="footer-contact-value wa-val">Direct chatten</a></div>
+          </div>
+          <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-clock"></i></div><div><div class="footer-contact-label">Bereikbaar</div><div class="footer-contact-value">Ma – Vr: 09:00 – 18:00</div></div></div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <p class="footer-copy">&copy; 2025 <span>Direct Onderweg BV</span>. Alle rechten voorbehouden.</p>
+          <div class="footer-legal-links"><a href="#">Privacybeleid</a><a href="#">Algemene voorwaarden</a><a href="#">Cookies</a></div>
+        </div>
+        <div class="footer-bottom-right"><div class="dot-accent"></div>Premium Auto Lease · Woerden, Nederland</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-buttons">
+  <a href="https://wa.me/31858227223?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20zakelijke%20lease." class="floating-card floating-wa" id="floating-wa">
+    <span class="fc-pulse"></span>
+    <svg class="fc-wa-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <path fill="rgba(255,255,255,0.95)" d="M24 4C12.95 4 4 12.95 4 24c0 3.55.92 6.9 2.54 9.81L4 44l10.46-2.5A19.9 19.9 0 0024 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
+      <path fill="#25D366" d="M33.5 28.5c-.5-.25-2.94-1.45-3.4-1.62-.45-.16-.78-.25-1.1.25-.33.5-1.26 1.62-1.55 1.95-.28.33-.57.37-1.06.12-.5-.25-2.1-.77-4-2.47-1.48-1.32-2.48-2.95-2.77-3.45-.28-.5-.03-.77.22-1.02.22-.22.5-.57.75-.86.25-.28.33-.5.5-.83.16-.33.08-.62-.04-.87-.12-.25-1.1-2.65-1.5-3.63-.4-.96-.8-.83-1.1-.84-.28-.02-.6-.02-.93-.02-.33 0-.87.12-1.32.62-.45.5-1.73 1.69-1.73 4.12s1.77 4.78 2.02 5.11c.25.33 3.48 5.32 8.44 7.46 1.18.5 2.1.8 2.81 1.03 1.18.37 2.26.32 3.1.2.95-.14 2.94-1.2 3.35-2.36.42-1.16.42-2.16.3-2.36-.12-.2-.45-.33-.95-.57z"/>
+    </svg>
+    <span class="fc-label">WhatsApp</span>
+  </a>
+  <a href="#aanvragen" class="floating-card floating-cta" id="floating-cta">
+    <svg class="fc-aanvr-art" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="18" height="24" rx="2.5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/>
+      <line x1="10" y1="10" x2="20" y2="10" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="10" y1="14" x2="20" y2="14" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="10" y1="18" x2="16" y2="18" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M10 23 Q12 20 14 23 Q16 26 18 22" stroke="rgba(255,255,255,0.85)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      <circle cx="27" cy="26" r="4.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.9)" stroke-width="1.4"/>
+      <circle cx="27" cy="26" r="1.6" fill="rgba(255,255,255,0.9)"/>
+      <line x1="27" y1="21.5" x2="27" y2="14" stroke="rgba(255,255,255,0.9)" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="24.5" y1="16.5" x2="27" y2="14" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="24.5" y1="19" x2="27" y2="17" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span class="fc-label">Aanvragen</span>
+  </a>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── PRELOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const pre = document.getElementById('preloader');
+    pre.classList.add('fade-out');
+    setTimeout(() => { pre.style.display = 'none'; }, 900);
+    document.querySelectorAll('.hero .reveal-up, .hero .reveal-right').forEach((el,i) => {
+      setTimeout(() => el.classList.add('visible'), 200 + i * 100);
+    });
+  }, 3400);
+});
+
+/* ── CURSOR ── */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function animCursor(){
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+  rx+=(mx-rx)*0.14;ry+=(my-ry)*0.14;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.lease-card,.usp-box,.brand-item,.contact-card,.faq-q,.testimonial-card,.floating-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hovered'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hovered'));
+});
+
+/* ── SCROLL PROGRESS ── */
+const progressBar=document.getElementById('scroll-progress');
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  progressBar.style.width=(s/h*100)+'%';
+},{passive:true});
+
+/* ── NAVBAR ── */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* ── ACTIVE NAV LINK ── */
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+const secObs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const match=document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if(match)match.classList.add('active');
+    }
+  });
+},{threshold:0.4});
+sections.forEach(s=>secObs.observe(s));
+
+/* ── MENU ── */
+const ham=document.getElementById('hamburger');
+const menu=document.getElementById('menu-overlay');
+const closer=document.getElementById('menu-close');
+const backdrop=document.getElementById('menu-backdrop');
+function openMenu(){menu.classList.add('open');ham.classList.add('active');document.body.style.overflow='hidden';}
+function closeMenu(){menu.classList.remove('open');ham.classList.remove('active');document.body.style.overflow='';}
+ham.addEventListener('click',()=>menu.classList.contains('open')?closeMenu():openMenu());
+closer.addEventListener('click',closeMenu);
+backdrop.addEventListener('click',closeMenu);
+menu.querySelectorAll('.overlay-link').forEach(l=>l.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+/* ── HERO CANVAS PARTICLES ── */
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resizeCanvas(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+function rand(a,b){return Math.random()*(b-a)+a;}
+function mkParticle(){return{x:rand(0,W),y:rand(0,H),r:rand(1,3),vx:rand(-0.3,0.3),vy:rand(-0.5,-0.1),alpha:rand(0.1,0.7),color:Math.random()>0.6?'255,122,0':'15,76,129'};}
+for(let i=0;i<120;i++)particles.push(mkParticle());
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.color},${p.alpha})`;ctx.fill();
+    p.x+=p.vx;p.y+=p.vy;p.alpha-=0.0015;
+    if(p.y<-10||p.alpha<=0)Object.assign(p,mkParticle(),{y:H+5});
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* ── REVEAL OBSERVER ── */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}
+  });
+},{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal-up,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+/* ── COUNTERS ── */
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter-num').forEach(el=>{
+        const target=+el.dataset.target,dur=1800,step=16,inc=target/(dur/step);
+        let cur=0;
+        const t=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(t);}el.textContent=Math.floor(cur);},step);
+      });
+      cntObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+const cs=document.querySelector('.counters-row');
+if(cs)cntObs.observe(cs.closest('.over-ons'));
+
+/* ── FLOATING BUTTONS ── */
+const fcta=document.getElementById('floating-cta');
+const fwa=document.getElementById('floating-wa');
+window.addEventListener('scroll',()=>{
+  const show=window.scrollY>400;
+  fcta.classList.toggle('show',show);
+  fwa.classList.toggle('show',show);
+},{passive:true});
+
+/* ── FORM VALIDATION ── */
+function validateAll(){
+  let valid=true;
+  document.querySelectorAll('#lease-form [required]').forEach(field=>{
+    const g=field.closest('.form-group');if(!g)return;
+    g.classList.remove('error');
+    if(field.type==='checkbox'){if(!field.checked){g.classList.add('error');valid=false;}return;}
+    let ok=field.value.trim()!=='';
+    if(field.type==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value);
+    if(field.name==='kvk')ok=/^\d{8}$/.test(field.value.trim());
+    if(field.tagName==='SELECT')ok=field.value!=='';
+    if(!ok){g.classList.add('error');valid=false;}
+  });
+  return valid;
+}
+document.querySelectorAll('#lease-form input,#lease-form select,#lease-form textarea').forEach(f=>{
+  f.addEventListener('input',()=>f.closest('.form-group')?.classList.remove('error'));
+  f.addEventListener('change',()=>f.closest('.form-group')?.classList.remove('error'));
+});
+document.getElementById('lease-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!validateAll()){
+    const firstErr=document.querySelector('#lease-form .form-group.error input, #lease-form .form-group.error select');
+    if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  document.getElementById('lease-form').style.display='none';
+  document.getElementById('form-success').classList.add('show');
+});
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight='0';});
+    if(!isOpen){item.classList.add('open');item.querySelector('.faq-a').style.maxHeight=item.querySelector('.faq-a').scrollHeight+'px';}
+  });
+});
+
+/* ── TESTIMONIAL CAROUSEL ── */
+const track=document.getElementById('t-track');
+let tIdx=0;
+function getW(){const c=track.querySelector('.testimonial-card');return c?c.offsetWidth+32:412;}
+function updateT(){
+  const cw=getW(),max=track.children.length-Math.floor(track.parentElement.offsetWidth/cw);
+  tIdx=Math.max(0,Math.min(tIdx,max));
+  track.style.transform=`translateX(-${tIdx*cw}px)`;
+}
+document.getElementById('t-next').addEventListener('click',()=>{tIdx++;updateT();});
+document.getElementById('t-prev').addEventListener('click',()=>{tIdx--;updateT();});
+window.addEventListener('resize',updateT);
+setInterval(()=>{
+  const max=track.children.length-Math.floor(track.parentElement.offsetWidth/getW());
+  tIdx=tIdx>=max?0:tIdx+1;updateT();
+},5000);
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});}
+  });
+});
+
+/* ── CARD 3D TILT ── */
+document.querySelectorAll('.lease-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-8px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ── HERO PARALLAX ── */
+window.addEventListener('scroll',()=>{
+  const hero=document.querySelector('.hero');
+  if(!hero)return;
+  const sc=window.scrollY;
+  if(sc<window.innerHeight){
+    const hc=hero.querySelector('.hero-content');
+    if(hc){hc.style.transform=`translateY(${sc*0.2}px)`;hc.style.opacity=1-sc/(window.innerHeight*0.85);}
+  }
+},{passive:true});
+
+/* ── BRAND TOOLTIPS ── */
+var BRAND_DATA={
+  'Audi':{founded:'1909',desc:'De vier ringen symboliseren de fusie van vier fabrikanten (Auto Union) in 1932. Audi betekent "hoor!" — vertaling van stichter August Horch. Berucht om quattro 4WD en progressief Duits design.',tags:['Ingolstadt','Quattro AWD','A6 / A8','e-tron EV']},
+  'BMW':{founded:'1916',desc:'Bayerische Motoren Werke begon als vliegtuigmotorfabrikant. Het blauwe en witte logo verwijst naar een draaiende propeller. Synoniem voor rijplezier en "Freude am Fahren".',tags:['München','M Sport','iX elektrisch','RWD cultuur']},
+  'Mercedes':{founded:'1926',desc:'De fusie van Daimler en Benz creëerde het oudste automerk ter wereld. De driepuntster staat voor dominantie op land, water en in de lucht. Pionier in airbags, ABS en crumplezones.',tags:['Stuttgart','AMG Performance','S-Klasse','EQ elektrisch']},
+  'Land Rover':{founded:'1948',desc:'De Defender is een off-road legende op alle continenten. Nu premium gepositioneerd als zusternmerk van Range Rover binnen JLR.',tags:['Solihull VK','Defender icoon','Discovery','Terrain Response']},
+  'Tesla':{founded:'2003',desc:'Revolutioneerde de EV-markt met over-the-air updates en het Supercharger-netwerk. De Model 3 is de best verkochte premium sedan aller tijden.',tags:['California','Autopilot FSD','Supercharger','Model S/3/X/Y']},
+  'Volvo':{founded:'1927',desc:'Zweeds veiligheidsmerk dat de driepuntsgordel in 1959 uitvond. Nu volledig elektrisch gericht, trouw aan Scandinavisch design.',tags:['Göteborg','EX90 EV','Gordel-uitvinder','Scandinavisch design']},
+  'Lexus':{founded:'1989',desc:"Toyota's luxe divisie, pionier in hybride luxe met de LS 600h. Staat voor Japanse perfectie (Takumi-vakmanschap).",tags:['Nagoya Japan','Takumi makelij','LFA V10','Hybride pionier']},
+  'Jaguar':{founded:'1922',desc:'Berucht om zijn elegante katachtige lijnen. Transformeert volledig naar EV en herpositioneert zich als ultra-luxe merk.',tags:['Coventry VK','F-Type','EV transitie','British style']},
+  'Volkswagen':{founded:'1937',desc:'"Auto voor het volk" — ontworpen door Ferdinand Porsche. Europees marktleider met een volledig ID.-elektrofamilie.',tags:['Wolfsburg','Golf GTI erfgoed','ID.4 EV','DSG transmissie']},
+  'Polestar':{founded:'2017',desc:'Scandinavisch EV-merk, spin-off van Volvo. Nu zelfstandig 100% elektrisch met minimalistische esthetiek.',tags:['Göteborg','100% elektrisch','Polestar 2','CO₂-transparant']}
+};
+document.querySelectorAll('.brand-item').forEach(function(item){
+  var nameEl=item.querySelector('.brand-name');if(!nameEl)return;
+  var rawName=nameEl.textContent.trim();
+  var key=Object.keys(BRAND_DATA).find(function(k){return rawName===k||rawName.startsWith(k)||k.startsWith(rawName);});
+  if(!key)return;
+  var d=BRAND_DATA[key];
+  var svgEl=item.querySelector('.brand-logo-svg svg');
+  var svgHTML=svgEl?svgEl.outerHTML:'';
+  var tt=document.createElement('div');
+  tt.className='brand-tooltip';
+  tt.innerHTML='<div class="bt-header"><div class="bt-icon-wrap">'+svgHTML+'</div><span class="bt-name">'+key+'</span><span class="bt-est">Est. '+d.founded+'</span></div><div class="bt-divider"></div><p class="bt-desc">'+d.desc+'</p><div class="bt-tags">'+d.tags.map(function(t){return'<span class="bt-tag">'+t+'</span>';}).join('')+'</div>';
+  item.appendChild(tt);
+  item.addEventListener('mouseenter',function(){
+    tt.classList.add('visible');
+    var rect=item.getBoundingClientRect(),left=rect.left+rect.width/2-150;
+    if(left<8){tt.style.left='0';tt.style.transform='translateY(0)';}
+    else if(left+300>window.innerWidth-8){tt.style.left='auto';tt.style.right='0';tt.style.transform='none';}
+    else{tt.style.left='50%';tt.style.right='auto';tt.style.transform='translateX(-50%) translateY(0)';}
+  });
+  item.addEventListener('mouseleave',function(){tt.classList.remove('visible');});
+});
+
+})();
+
+/* ═══ CANVAS CITY ROAD SCENES ═══ */
+(function initCityRoad(){
+  const BLD_COLORS=['rgba(10,28,56,0.97)','rgba(8,22,46,0.98)','rgba(14,36,70,0.95)','rgba(6,18,38,1)'];
+  const WIN_WARM=['rgba(255,235,140,','rgba(255,200,100,','rgba(255,220,120,'];
+  const WIN_COOL=['rgba(100,180,255,','rgba(140,200,255,','rgba(180,220,255,'];
+  const CAR_COLS=['#1a5fa0','#0d3a6a','#c8440a','#2d6e28','#6a2a8a','#9e9e9e','#c0c0c0','#1a1a2e','#0a2240'];
+
+  function mulberry32(seed){let s=seed;return ()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+  function makeSkyline(seed){
+    const rng=mulberry32(seed);const buildings=[];let x=0;const totalW=1440*2;
+    while(x<totalW){
+      const w=24+rng()*60,h=18+rng()*42;const col=BLD_COLORS[Math.floor(rng()*BLD_COLORS.length)];
+      const rows=Math.max(1,Math.floor(h/8));const cols=Math.max(1,Math.floor(w/10));const windows=[];
+      for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+        const on=rng()<0.55,warm=rng()>0.45;const pal=warm?WIN_WARM:WIN_COOL;
+        windows.push({r,c,alpha:on?(0.3+rng()*0.5):0.04,pal:pal[Math.floor(rng()*pal.length)]});
+      }
+      buildings.push({x,w,h,col,rows,cols,windows});x+=w+2+rng()*8;
+    }
+    return buildings;
+  }
+
+  function makeStars(seed,count){const rng=mulberry32(seed+99);return Array.from({length:count},()=>({x:rng()*1440,y:rng()*0.4,r:rng()*1+0.3,phase:rng()*Math.PI*2,speed:0.5+rng()*1.5}));}
+
+  function makeCars(seed,count){
+    const rng=mulberry32(seed+7);
+    return Array.from({length:count},(_,i)=>{
+      const rev=(i%2===1);const w=44+rng()*20;
+      return {x:rev?1440+80+rng()*300:-w-80-rng()*300,speed:0.8+rng()*1.4,laneFrac:rev?(0.30+rng()*0.12):(0.66+rng()*0.12),col:CAR_COLS[Math.floor(rng()*CAR_COLS.length)],type:Math.floor(rng()*4),w,rev};
+    });
+  }
+
+  function brighten(hex,f){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);const c=v=>Math.min(255,Math.round(v*f));return`rgb(${c(r)},${c(g)},${c(b)})`;}
+
+  function drawCar(ctx,car,cx,cy){
+    const {col,type,w,rev}=car;const h=w*0.32;
+    const headlightX=rev?cx:(cx+w-5);const taillightX=rev?(cx+w-5):cx;
+    ctx.save();
+    ctx.fillStyle='rgba(0,0,0,0.25)';ctx.beginPath();ctx.ellipse(cx+w/2,cy+h+1,w*0.4,1.8,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(cx,cy+h*0.45,w,h*0.55,3);ctx.fill();
+    const bodyHi=brighten(col,1.15);ctx.fillStyle=bodyHi;
+    if(type===0){
+      if(!rev){ctx.beginPath();ctx.moveTo(cx+w*0.12,cy+h*0.45);ctx.lineTo(cx+w*0.22,cy+h*0.1);ctx.lineTo(cx+w*0.78,cy+h*0.1);ctx.lineTo(cx+w*0.85,cy+h*0.45);ctx.closePath();ctx.fill();}
+      else{ctx.beginPath();ctx.moveTo(cx+w*0.88,cy+h*0.45);ctx.lineTo(cx+w*0.78,cy+h*0.1);ctx.lineTo(cx+w*0.22,cy+h*0.1);ctx.lineTo(cx+w*0.15,cy+h*0.45);ctx.closePath();ctx.fill();}
+    }else{ctx.beginPath();ctx.roundRect(cx+w*0.1,cy+h*0.08,w*0.8,h*0.4,2);ctx.fill();}
+    ctx.fillStyle='rgba(255,248,200,0.90)';ctx.shadowColor='rgba(255,248,160,0.65)';ctx.shadowBlur=8;
+    ctx.beginPath();ctx.roundRect(headlightX,cy+h*0.50,5,h*0.22,1);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(255,36,8,0.82)';ctx.shadowColor='rgba(255,36,8,0.55)';ctx.shadowBlur=6;
+    ctx.beginPath();ctx.roundRect(taillightX,cy+h*0.50,5,h*0.22,1);ctx.fill();ctx.shadowBlur=0;
+    const wr=h*0.22;
+    [cx+w*0.2,cx+w*0.78].forEach(wx=>{
+      ctx.fillStyle='#0a0c18';ctx.beginPath();ctx.arc(wx,cy+h*0.98,wr+1.5,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#5a6270';ctx.beginPath();ctx.arc(wx,cy+h*0.98,wr,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#1a1e2a';ctx.beginPath();ctx.arc(wx,cy+h*0.98,wr*0.45,0,Math.PI*2);ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function createScene(canvasEl,seed){
+    const W=1440,H=100;canvasEl.width=W;canvasEl.height=H;
+    const ctx=canvasEl.getContext('2d');
+    const ROAD_H=36,ROAD_TOP=H-ROAD_H,SKY_H=ROAD_TOP;
+    const buildings=makeSkyline(seed);const stars=makeStars(seed,35);const cars=makeCars(seed,8);
+    let bldOff=0,dashOff=0,t=0;
+    function frame(){
+      t+=0.016;bldOff=(bldOff+0.45)%W;dashOff+=2.8;
+      ctx.clearRect(0,0,W,H);
+      const sg=ctx.createLinearGradient(0,0,0,SKY_H);
+      sg.addColorStop(0,'#01070e');sg.addColorStop(0.6,'#05122a');sg.addColorStop(1,'#08192D');
+      ctx.fillStyle=sg;ctx.fillRect(0,0,W,SKY_H);
+      stars.forEach(s=>{const a=0.2+0.6*(0.5+0.5*Math.sin(t*s.speed+s.phase));ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(s.x,s.y*SKY_H,s.r,0,Math.PI*2);ctx.fill();});
+      buildings.forEach(b=>{
+        for(let pass=0;pass<2;pass++){
+          const bx=(b.x-bldOff+pass*W)%(W*2);if(bx+b.w<0||bx>W)continue;
+          const by=ROAD_TOP-b.h;ctx.fillStyle=b.col;ctx.beginPath();ctx.roundRect(bx,by,b.w,b.h+1,[2,2,0,0]);ctx.fill();
+          const ww=Math.max(2,(b.w-6)/b.cols-2),wh=Math.max(2,(b.h-6)/b.rows-2);
+          b.windows.forEach(win=>{
+            const wx=bx+3+win.c*(ww+2),wy=by+4+win.r*(wh+2);
+            const fl=0.85+0.15*Math.sin(t*0.28+win.r*0.7+win.c*0.4+seed*0.01);
+            ctx.fillStyle=win.pal+(win.alpha*fl)+')';ctx.beginPath();ctx.roundRect(wx,wy,ww,wh,0.5);ctx.fill();
+          });
+        }
+      });
+      const rg=ctx.createLinearGradient(0,ROAD_TOP,0,H);rg.addColorStop(0,'#252a2e');rg.addColorStop(1,'#181c20');
+      ctx.fillStyle=rg;ctx.fillRect(0,ROAD_TOP,W,ROAD_H);
+      ctx.strokeStyle='rgba(55,65,75,0.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,ROAD_TOP);ctx.lineTo(W,ROAD_TOP);ctx.stroke();
+      const divY=ROAD_TOP+Math.round(ROAD_H*0.52);const dashW=28,gap=56;
+      ctx.fillStyle='rgba(255,255,255,0.55)';
+      for(let dx=(dashOff%(dashW+gap))-dashW;dx<W;dx+=dashW+gap){ctx.beginPath();ctx.roundRect(dx,divY,dashW,2,1);ctx.fill();}
+      const sorted=[...cars].sort((a,b)=>a.rev?-1:1);
+      sorted.forEach(c=>{
+        if(c.rev){c.x-=c.speed;if(c.x<-c.w-100){c.x=W+80+Math.random()*300;c.speed=0.8+Math.random()*1.4;}}
+        else{c.x+=c.speed;if(c.x>W+100){c.x=-c.w-80-Math.random()*300;c.speed=0.8+Math.random()*1.4;}}
+        const carBottom=ROAD_TOP+ROAD_H*c.laneFrac;const carH=c.w*0.32;
+        drawCar(ctx,c,c.x,carBottom-carH);
+      });
+      const tf=ctx.createLinearGradient(0,0,0,16);tf.addColorStop(0,'rgba(8,25,45,1)');tf.addColorStop(1,'rgba(8,25,45,0)');
+      ctx.fillStyle=tf;ctx.fillRect(0,0,W,16);
+      const bf=ctx.createLinearGradient(0,H-14,0,H);bf.addColorStop(0,'rgba(8,25,45,0)');bf.addColorStop(1,'rgba(8,25,45,1)');
+      ctx.fillStyle=bf;ctx.fillRect(0,H-14,W,14);
+      requestAnimationFrame(frame);
+    }
+    frame();
+  }
+  createScene(document.getElementById('road-canvas-1'),1337);
+  createScene(document.getElementById('road-canvas-2'),2891);
+})();
+</script>
+</body>
+</html>
